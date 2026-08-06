@@ -267,13 +267,13 @@
   }
 
   /* Frosted-glass TEXT (no box): translucent fill so the backdrop shows
-     through like glass, a light stroke for the highlight, and a soft blur
-     shadow. Fills more solid on hover. Theme-aware via --text-primary. */
+     through like glass, a bright white stroke for the highlight, and a soft
+     glow. Fills more solid on hover. */
   .glass-text {
-    color: rgb(var(--text-primary) / 0.28);
-    -webkit-text-fill-color: rgb(var(--text-primary) / 0.28);
-    -webkit-text-stroke: 1px rgb(var(--text-primary) / 0.55);
-    text-shadow: 0 2px 24px rgb(0 0 0 / 0.35);
+    color: rgb(var(--text-primary) / 0.32);
+    -webkit-text-fill-color: rgb(var(--text-primary) / 0.32);
+    -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.85);
+    text-shadow: 0 0 22px rgba(255, 255, 255, 0.35), 0 2px 24px rgb(0 0 0 / 0.4);
     transition: color 0.3s ease, -webkit-text-fill-color 0.3s ease;
   }
   .glass-text:hover {

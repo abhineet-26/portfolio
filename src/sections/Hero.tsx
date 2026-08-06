@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { hero, meta } from '../content/site'
 import { HeroCanvas } from '../components/HeroCanvas'
 import { Marquee } from '../components/Marquee'
+import { Link } from 'react-router-dom'
 import { useTheme } from '../hooks/useTheme'
 
 export function Hero() {
@@ -16,17 +17,17 @@ export function Hero() {
       <HeroCanvas theme={theme} />
 
       {/* Layered hero:
-          - "Web Developer" sits BEHIND the avatar's head (z-10, head covers
-            its lower-middle).
+          - "Web Developer" sits BEHIND the avatar's head, its bottom tip just
+            behind the eyes (z-10).
           - The cutout portrait is centred + bottom-aligned (z-20).
           - "& ML Engineer" sits IN FRONT of the avatar's chest (z-30).
-          Each line is a frosted-glass chip with hollow outlined text.
-          The hero tagline marquee forms the boundary with the page below. */}
+          - Side buttons (Projects / About) flank the avatar.
+          Each line is frosted-glass text. The tagline marquee forms the
+          boundary with the page below. */}
       <div className="relative z-10 h-[92svh] w-full">
-        {/* "Web Developer" — behind the head, upper zone. Centred via flex so
-            the framer y-animation can't clobber horizontal centring. */}
+        {/* "Web Developer" — behind the head, bottom tip just above the eyes. */}
         <motion.div
-          className="pointer-events-none absolute inset-x-0 top-[7%] z-10 flex justify-center text-center"
+          className="pointer-events-none absolute inset-x-0 bottom-[50%] z-10 flex justify-center text-center"
           initial={reduceMotion ? undefined : { opacity: 0, y: -10 }}
           animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
           transition={{ duration: 1 }}
@@ -63,6 +64,24 @@ export function Hero() {
             &amp; ML Engineer
           </span>
         </motion.div>
+
+        {/* Side navigation buttons flanking the avatar. */}
+        <Link
+          to="/work"
+          className="group absolute bottom-[18%] left-[4%] z-40 flex items-center gap-2 rounded-full border px-6 py-3 text-sm font-medium backdrop-blur-md transition-colors duration-300 hover:bg-[rgb(var(--glow-a)/0.15)] sm:left-[8%]"
+          style={{ borderColor: 'rgb(var(--hairline) / 0.22)', color: 'rgb(var(--text-primary))' }}
+        >
+          <span aria-hidden className="transition-transform duration-300 group-hover:-translate-x-1">←</span>
+          Projects
+        </Link>
+        <Link
+          to="/about"
+          className="group absolute bottom-[18%] right-[4%] z-40 flex items-center gap-2 rounded-full border px-6 py-3 text-sm font-medium backdrop-blur-md transition-colors duration-300 hover:bg-[rgb(var(--glow-a)/0.15)] sm:right-[8%]"
+          style={{ borderColor: 'rgb(var(--hairline) / 0.22)', color: 'rgb(var(--text-primary))' }}
+        >
+          About
+          <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+        </Link>
       </div>
 
       {/* Hero tagline marquee — boundary between the hero and the page below. */}

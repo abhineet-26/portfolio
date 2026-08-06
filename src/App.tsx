@@ -21,7 +21,7 @@ export default function App() {
     <>
       {/* Site-wide warm gradient backdrop for non-hero sections (CSS, theme-aware). */}
       <BackdropCanvas theme={theme} />
-      <Cursor />
+      <Cursor theme={theme} />
 
       <a
         href="#main"
