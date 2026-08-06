@@ -159,6 +159,18 @@ function FloatingCore({ reducedMotion }: { reducedMotion: boolean }) {
   const group = useRef<THREE.Group>(null)
   const [texture, setTexture] = useState<THREE.Texture | null>(null)
   const [imageAspect, setImageAspect] = useState(3 / 4)
+  const [isNarrow, setIsNarrow] = useState(
+    typeof window !== 'undefined' && window.innerWidth < 768,
+  )
+
+  // React to viewport resizes so the avatar reflows immediately (was computed
+  // only at mount before, causing a long lag when switching breakpoints).
+  useEffect(() => {
+    const onResize = () => setIsNarrow(window.innerWidth < 768)
+    window.addEventListener('resize', onResize)
+    onResize()
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
 
   useEffect(() => {
     let active = true
@@ -190,7 +202,6 @@ function FloatingCore({ reducedMotion }: { reducedMotion: boolean }) {
     if (!reducedMotion) group.current.rotation.z += delta * 0.02
   })
 
-  const isNarrow = typeof window !== 'undefined' && window.innerWidth < 768
   const posX = isNarrow ? 0 : 1.5
   const posY = isNarrow ? -1.7 : 0
   const scale = isNarrow ? 0.66 : 1
