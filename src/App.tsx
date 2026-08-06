@@ -5,6 +5,7 @@ import { ScrollProgress } from './components/ScrollProgress'
 import { ScrollToTop } from './components/ScrollToTop'
 import { BackdropCanvas } from './components/BackdropCanvas'
 import { Cursor } from './components/Cursor'
+import { PageTransitionOverlay } from './components/PageTransitionOverlay'
 import { Home } from './pages/Home'
 import { WorkPage } from './pages/Work'
 import { AboutPage } from './pages/About'
@@ -48,6 +49,12 @@ export default function App() {
           </Routes>
         </AnimatePresence>
       </main>
+
+      {/* Full-screen route transition curtain (split for hero, iris for the rest).
+          Rendered above page content, below the custom cursor. */}
+      <AnimatePresence mode="wait">
+        <PageTransitionOverlay key={location.pathname} pathname={location.pathname} />
+      </AnimatePresence>
     </>
   )
 }
