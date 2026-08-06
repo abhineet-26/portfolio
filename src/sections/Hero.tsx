@@ -28,7 +28,7 @@ export function Hero() {
       <div className="relative z-10 h-[92svh] w-full">
         {/* "Web Developer" — behind the head, bottom tip just above the eyes. */}
         <motion.div
-          className="pointer-events-none absolute inset-x-0 bottom-[51%] z-10 flex justify-center text-center"
+          className="pointer-events-none absolute inset-x-0 bottom-[53%] z-10 flex justify-center text-center"
           initial={reduceMotion ? undefined : { opacity: 0, y: -10 }}
           animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
           transition={{ duration: 1 }}
