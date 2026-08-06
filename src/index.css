@@ -266,6 +266,21 @@
     color: rgb(var(--text-primary));
   }
 
+  /* Frosted-glass TEXT (no box): translucent fill so the backdrop shows
+     through like glass, a light stroke for the highlight, and a soft blur
+     shadow. Fills more solid on hover. Theme-aware via --text-primary. */
+  .glass-text {
+    color: rgb(var(--text-primary) / 0.28);
+    -webkit-text-fill-color: rgb(var(--text-primary) / 0.28);
+    -webkit-text-stroke: 1px rgb(var(--text-primary) / 0.55);
+    text-shadow: 0 2px 24px rgb(0 0 0 / 0.35);
+    transition: color 0.3s ease, -webkit-text-fill-color 0.3s ease;
+  }
+  .glass-text:hover {
+    color: rgb(var(--text-primary) / 0.95);
+    -webkit-text-fill-color: rgb(var(--text-primary) / 0.95);
+  }
+
   /* Infinite marquee band (Bazil-style). */
   @keyframes marquee {
     0% { transform: translateX(0); }
