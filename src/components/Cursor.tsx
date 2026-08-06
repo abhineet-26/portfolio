@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
+import { useTheme } from '../hooks/useTheme'
 
 /**
  * Bazil-style custom cursor: a small dot that tracks the pointer 1:1, plus a
  * larger ring that lags behind with a lerp (the "trail"). Hidden on touch
  * devices and when the user prefers reduced motion — native cursor takes over.
+ * Colour follows the theme: white in dark mode, black in light mode (style
+ * itself is unchanged).
  */
 export function Cursor() {
   const dotRef = useRef<HTMLDivElement>(null)
@@ -12,6 +15,8 @@ export function Cursor() {
   const [enabled, setEnabled] = useState(false)
   const [hovering, setHovering] = useState(false)
   const reducedMotion = usePrefersReducedMotion()
+  const { theme } = useTheme()
+  const color = theme === 'dark' ? '#ffffff' : '#0b0e1a'
 
   useEffect(() => {
     const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches
@@ -64,8 +69,8 @@ export function Cursor() {
         aria-hidden
         className="pointer-events-none fixed left-0 top-0 z-[100] h-2.5 w-2.5 rounded-full"
         style={{
-          backgroundColor: 'rgb(var(--glow-a))',
-          boxShadow: '0 0 12px 2px rgb(var(--glow-a) / 0.7)',
+          backgroundColor: color,
+          boxShadow: `0 0 12px 2px ${color}99`,
         }}
       />
       <div
@@ -75,8 +80,8 @@ export function Cursor() {
           hovering ? 'h-16 w-16 opacity-100' : 'h-11 w-11 opacity-80'
         }`}
         style={{
-          borderColor: 'rgb(var(--glow-a))',
-          boxShadow: '0 0 18px 1px rgb(var(--glow-a) / 0.35)',
+          borderColor: color,
+          boxShadow: `0 0 18px 1px ${color}59`,
         }}
       />
     </>

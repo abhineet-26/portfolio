@@ -3,7 +3,7 @@ import { PageTransition } from '../components/PageTransition'
 
 export function SkillsPage() {
   return (
-    <PageTransition>
+    <PageTransition variant="skills">
       <Skills />
     </PageTransition>
   )

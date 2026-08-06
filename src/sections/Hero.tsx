@@ -18,7 +18,7 @@ export function Hero() {
         {/* Bazil-style layered hero: huge headline behind, cutout portrait in front,
             text reading on both sides of the centered avatar. */}
         <motion.h1
-          className="pointer-events-none relative z-0 mx-auto w-[80%] max-w-[1400px] select-none text-center font-display text-[15vw] font-semibold leading-[0.92] tracking-tightest sm:text-[11vw] lg:text-[9rem]"
+          className="pointer-events-none relative z-0 mx-auto w-[78%] max-w-[1600px] select-none text-center font-display text-[18vw] font-semibold leading-[0.88] tracking-tightest sm:text-[14vw] lg:text-[12rem]"
           initial={reduceMotion ? undefined : { opacity: 0 }}
           animate={reduceMotion ? undefined : { opacity: 1 }}
           transition={{ duration: 1 }}
@@ -37,7 +37,7 @@ export function Hero() {
           <img
             src={`${import.meta.env.BASE_URL}${meta.avatar}`}
             alt="Portrait of Abhineet"
-            className="h-[62svh] w-auto max-w-none object-contain drop-shadow-[0_30px_60px_rgba(0,0,0,0.45)]"
+            className="h-[70svh] w-auto max-w-none object-contain drop-shadow-[0_30px_60px_rgba(0,0,0,0.45)]"
             style={{ filter: 'drop-shadow(0 0 50px rgb(var(--glow-a) / 0.3))' }}
           />
         </motion.div>

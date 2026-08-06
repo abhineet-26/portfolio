@@ -3,7 +3,7 @@ import { PageTransition } from '../components/PageTransition'
 
 export function CertificationsPage() {
   return (
-    <PageTransition>
+    <PageTransition variant="certifications">
       <Certifications />
     </PageTransition>
   )

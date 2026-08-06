@@ -163,6 +163,12 @@
     position: absolute;
     inset: 0;
     background-color: rgb(var(--bg-base));
+    animation: bg-breathe-scale 9s ease-in-out infinite;
+    transform-origin: 50% 45%;
+  }
+  @keyframes bg-breathe-scale {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
   }
   .page-gradient-bloom {
     position: absolute;
@@ -226,9 +232,11 @@
     0%, 100% { transform: translate3d(0, 0, 0); }
     50% { transform: translate3d(4vw, 3vw, 0); }
   }
-  /* Continuous "breathing" glow loop so the backdrop always feels alive. */
+  /* Continuous "breathing" glow loop so the backdrop always feels alive.
+     Heavier opacity swing (0.5 -> 1) reads as a real breath; scale is applied
+     on the parent .page-gradient so it never fights the per-bloom drift. */
   @keyframes bg-breathe {
-    0%, 100% { opacity: 0.72; }
+    0%, 100% { opacity: 0.5; }
     50% { opacity: 1; }
   }
   .page-gradient-bloom-a { animation-delay: 0s, 0s; }

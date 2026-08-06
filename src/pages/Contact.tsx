@@ -3,7 +3,7 @@ import { PageTransition } from '../components/PageTransition'
 
 export function ContactPage() {
   return (
-    <PageTransition>
+    <PageTransition variant="contact">
       <Contact />
     </PageTransition>
   )

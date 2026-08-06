@@ -1,4 +1,4 @@
-import { about, meta } from '../content/site'
+import { about } from '../content/site'
 import { Reveal } from '../components/Reveal'
 import { SectionHeading } from '../components/SectionHeading'
 
@@ -53,7 +53,7 @@ export function About() {
                 style={{ borderColor: 'rgb(var(--hairline) / 0.14)' }}
               >
                 <img
-                  src={`${import.meta.env.BASE_URL}${meta.avatar}`}
+                  src={`${import.meta.env.BASE_URL}avatar.png`}
                   alt={about.avatarAlt}
                   className="aspect-[4/5] w-full object-cover"
                   loading="lazy"

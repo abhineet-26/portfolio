@@ -2,6 +2,7 @@ import { Hero } from '../sections/Hero'
 import { Marquee } from '../components/Marquee'
 import { Reveal } from '../components/Reveal'
 import { Link } from 'react-router-dom'
+import { PageTransition } from '../components/PageTransition'
 
 /**
  * Home: Bazil-style layered hero (silk + centered cutout) followed by a
@@ -9,7 +10,7 @@ import { Link } from 'react-router-dom'
  */
 export function Home() {
   return (
-    <>
+    <PageTransition variant="home">
       <Hero />
       <Marquee text="Demystifying AI by wrapping it in deterministic code." repeat={4} />
 
@@ -37,7 +38,7 @@ export function Home() {
           </div>
         </Reveal>
       </section>
-    </>
+    </PageTransition>
   )
 }
 

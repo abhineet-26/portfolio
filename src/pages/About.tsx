@@ -4,7 +4,7 @@ import { PageTransition } from '../components/PageTransition'
 
 export function AboutPage() {
   return (
-    <PageTransition>
+    <PageTransition variant="about">
       <About />
       <Experience />
     </PageTransition>
