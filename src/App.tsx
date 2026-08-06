@@ -27,12 +27,12 @@ export default function App() {
   const [displayLocation, setDisplayLocation] = useState(location)
   const [stage, setStage] = useState<TransitionStage>('idle')
   const [shape, setShape] = useState<TransitionShape>(
-    location.pathname === '/' ? 'split' : 'iris',
+    location.pathname === '/' ? 'split' : 'glitter',
   )
 
   useEffect(() => {
     if (location.pathname === displayLocation.pathname) return
-    const nextShape: TransitionShape = location.pathname === '/' ? 'split' : 'iris'
+    const nextShape: TransitionShape = location.pathname === '/' ? 'split' : 'glitter'
     if (reduceMotion) {
       setDisplayLocation(location)
       return
@@ -45,6 +45,9 @@ export default function App() {
     setDisplayLocation(location)
     setStage('reveal')
   }
+  // For glitter, the canvas itself swaps the page mid-way (while fully
+  // glittered) and then clears; we only update displayLocation here.
+  const handleGlitterSwap = () => setDisplayLocation(location)
   const handleRevealed = () => setStage('idle')
 
   return (
@@ -79,14 +82,15 @@ export default function App() {
         </AnimatePresence>
       </main>
 
-      {/* Full-screen route transition curtain (split for hero, iris for the rest).
-          Rendered above page content, below the custom cursor. */}
+      {/* Full-screen route transition curtain (split for hero, glitter for the
+          rest). Rendered above page content, below the custom cursor. */}
       <PageTransitionOverlay
         stage={stage}
         shape={shape}
         reduceMotion={reduceMotion}
         onCovered={handleCovered}
         onRevealed={handleRevealed}
+        onGlitterSwap={handleGlitterSwap}
       />
     </>
   )
