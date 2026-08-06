@@ -56,7 +56,7 @@ export function Hero() {
 
         {/* "& ML Engineer" — in front of the chest, lower-front zone. */}
         <motion.div
-          className="pointer-events-none absolute inset-x-0 top-[48%] z-30 flex justify-center text-center"
+          className="pointer-events-none absolute inset-x-0 top-[50%] z-30 flex justify-center text-center"
           initial={reduceMotion ? undefined : { opacity: 0, y: 10 }}
           animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.15 }}
