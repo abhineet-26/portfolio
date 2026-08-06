@@ -18,13 +18,13 @@ export function Hero() {
         {/* Bazil-style layered hero: huge headline behind, cutout portrait in front,
             text reading on both sides of the centered avatar. */}
         <motion.h1
-          className="pointer-events-none relative z-0 select-none font-display text-[14vw] font-semibold leading-[0.92] tracking-tightest sm:text-[10vw] lg:text-[8.5rem]"
+          className="pointer-events-none relative z-0 select-none font-display text-[13vw] font-semibold leading-[0.95] tracking-tightest sm:text-[9vw] lg:text-[7.5rem]"
           initial={reduceMotion ? undefined : { opacity: 0 }}
           animate={reduceMotion ? undefined : { opacity: 1 }}
           transition={{ duration: 1 }}
         >
-          <span className="block text-[rgb(var(--text-primary))]">DEMYSTIFYING</span>
-          <span className="block text-[rgb(var(--text-primary))]">AI</span>
+          <span className="block text-[rgb(var(--text-primary))]">Web Developer</span>
+          <span className="block text-[rgb(var(--text-primary))]">&amp; ML Engineer</span>
         </motion.h1>
 
         {/* Centered cutout portrait, layered in front of the headline. */}
@@ -37,13 +37,8 @@ export function Hero() {
           <img
             src={meta.avatar}
             alt="Portrait of Abhineet"
-            onError={(e) => {
-              // Until the real transparent cutout is dropped into /public, hide
-              // the broken image so the layered headline still reads cleanly.
-              ;(e.currentTarget as HTMLImageElement).style.display = 'none'
-            }}
-            className="h-[58svh] w-auto max-w-none object-contain drop-shadow-[0_30px_60px_rgba(0,0,0,0.45)]"
-            style={{ filter: 'drop-shadow(0 0 40px rgb(var(--glow-a) / 0.25))' }}
+            className="h-[62svh] w-auto max-w-none object-contain drop-shadow-[0_30px_60px_rgba(0,0,0,0.45)]"
+            style={{ filter: 'drop-shadow(0 0 50px rgb(var(--glow-a) / 0.3))' }}
           />
         </motion.div>
 

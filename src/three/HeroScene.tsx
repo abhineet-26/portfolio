@@ -1,9 +1,6 @@
-import { useRef, useMemo, useEffect, useState } from 'react'
+import { useRef, useMemo, useEffect } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
-import { Float } from '@react-three/drei'
 import * as THREE from 'three'
-import { TextureLoader } from 'three'
-import { meta } from '../content/site'
 
 /**
  * Window-level pointer in normalized device coordinates (-1..1), updated by a
@@ -115,9 +112,9 @@ function SilkBackdrop({ theme, reducedMotion }: { theme: 'dark' | 'light'; reduc
       uTime: { value: 0 },
       uPointer: { value: new THREE.Vector2(0, 0) },
       uScroll: { value: 0 },
-      uInk: { value: new THREE.Color('#2a1c12') },
-      uWarm: { value: new THREE.Color('#e58b58') },
-      uWarmB: { value: new THREE.Color('#f7ba86') },
+      uInk: { value: new THREE.Color('#0b1020') },
+      uWarm: { value: new THREE.Color('#6d5cf0') },
+      uWarmB: { value: new THREE.Color('#a99bff') },
     }),
     [],
   )
@@ -125,7 +122,7 @@ function SilkBackdrop({ theme, reducedMotion }: { theme: 'dark' | 'light'; reduc
   // Warm-dark base tuned per theme (set on change, NOT every frame).
   useEffect(() => {
     if (matRef.current) {
-      matRef.current.uniforms.uInk.value.set(theme === 'dark' ? '#2a1c12' : '#3a2a1c')
+      matRef.current.uniforms.uInk.value.set(theme === 'dark' ? '#0b1020' : '#161a2e')
     }
   }, [theme])
 
@@ -155,92 +152,11 @@ function SilkBackdrop({ theme, reducedMotion }: { theme: 'dark' | 'light'; reduc
   )
 }
 
-function FloatingCore({ reducedMotion }: { reducedMotion: boolean }) {
-  const group = useRef<THREE.Group>(null)
-  const [texture, setTexture] = useState<THREE.Texture | null>(null)
-  const [imageAspect, setImageAspect] = useState(3 / 4)
-  const [isNarrow, setIsNarrow] = useState(
-    typeof window !== 'undefined' && window.innerWidth < 768,
-  )
-
-  // React to viewport resizes so the avatar reflows immediately (was computed
-  // only at mount before, causing a long lag when switching breakpoints).
-  useEffect(() => {
-    const onResize = () => setIsNarrow(window.innerWidth < 768)
-    window.addEventListener('resize', onResize)
-    onResize()
-    return () => window.removeEventListener('resize', onResize)
-  }, [])
-
-  useEffect(() => {
-    let active = true
-    const loader = new TextureLoader()
-    loader.load(
-      meta.avatar,
-      (tex) => {
-        if (!active) return
-        tex.colorSpace = THREE.SRGBColorSpace
-        setTexture(tex)
-        if (tex.image && tex.image.width) setImageAspect(tex.image.width / tex.image.height)
-      },
-      undefined,
-      () => {
-        // Texture failed — keep the warm frame without the photo. Scene still renders.
-      },
-    )
-    return () => {
-      active = false
-    }
-  }, [])
-
-  useFrame((_, delta) => {
-    if (!group.current) return
-    const px = pointer.x
-    const py = pointer.y
-    group.current.rotation.y += (px * 0.35 - group.current.rotation.y) * 0.04
-    group.current.rotation.x += (-py * 0.2 - group.current.rotation.x) * 0.04
-    if (!reducedMotion) group.current.rotation.z += delta * 0.02
-  })
-
-  const posX = isNarrow ? 0 : 1.5
-  const posY = isNarrow ? -1.7 : 0
-  const scale = isNarrow ? 0.66 : 1
-
-  const frameW = 2.6
-  const frameH = frameW / imageAspect
-  const inner = (
-    <group>
-      {/* warm rim / backing */}
-      <mesh position={[0, 0, -0.06]}>
-        <planeGeometry args={[frameW + 0.28, frameH + 0.28]} />
-        <meshBasicMaterial color="#e58b58" />
-      </mesh>
-      {/* photo (only if loaded) */}
-      {texture && (
-        <mesh>
-          <planeGeometry args={[frameW, frameH]} />
-          <meshBasicMaterial map={texture} toneMapped={false} />
-        </mesh>
-      )}
-    </group>
-  )
-
-  return (
-    <group ref={group} position={[posX, posY, 0]} scale={scale}>
-      {reducedMotion ? inner : <Float speed={0.9} rotationIntensity={0.25} floatIntensity={0.7}>{inner}</Float>}
-    </group>
-  )
-}
-
 function Scene({ theme, reducedMotion }: { theme: 'dark' | 'light'; reducedMotion: boolean }) {
   useWindowPointer()
   return (
     <>
       <SilkBackdrop theme={theme} reducedMotion={reducedMotion} />
-      <ambientLight intensity={0.6} />
-      <pointLight position={[4, 4, 6]} intensity={40} color="#ffb27a" />
-      <pointLight position={[-6, -3, 2]} intensity={18} color="#e58b58" />
-      <FloatingCore reducedMotion={reducedMotion} />
     </>
   )
 }

@@ -17,7 +17,7 @@
     --bg-bloom-1: 232 146 94; /* amber */
     --bg-bloom-2: 247 186 134; /* peach */
     --bg-bloom-3: 150 110 230; /* violet */
-    --bg-bloom-strength: 0.5;
+    --bg-bloom-strength: 0.55;
     --bg-vignette: 250 248 244;
   }
 
@@ -35,7 +35,7 @@
     --bg-bloom-1: 229 139 88;
     --bg-bloom-2: 247 186 134;
     --bg-bloom-3: 142 103 222; /* violet */
-    --bg-bloom-strength: 0.45;
+    --bg-bloom-strength: 0.5;
     --bg-vignette: 6 7 10;
   }
 

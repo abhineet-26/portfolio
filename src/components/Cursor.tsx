@@ -62,16 +62,22 @@ export function Cursor() {
       <div
         ref={dotRef}
         aria-hidden
-        className="pointer-events-none fixed left-0 top-0 z-[100] h-1.5 w-1.5 rounded-full"
-        style={{ backgroundColor: 'rgb(var(--glow-a))' }}
+        className="pointer-events-none fixed left-0 top-0 z-[100] h-2.5 w-2.5 rounded-full"
+        style={{
+          backgroundColor: 'rgb(var(--glow-a))',
+          boxShadow: '0 0 12px 2px rgb(var(--glow-a) / 0.7)',
+        }}
       />
       <div
         ref={ringRef}
         aria-hidden
-        className={`pointer-events-none fixed left-0 top-0 z-[100] rounded-full border transition-[width,height,opacity] duration-300 ${
-          hovering ? 'h-12 w-12 opacity-100' : 'h-8 w-8 opacity-60'
+        className={`pointer-events-none fixed left-0 top-0 z-[100] rounded-full border-2 transition-[width,height,opacity] duration-300 ${
+          hovering ? 'h-16 w-16 opacity-100' : 'h-11 w-11 opacity-80'
         }`}
-        style={{ borderColor: 'rgb(var(--glow-a))' }}
+        style={{
+          borderColor: 'rgb(var(--glow-a))',
+          boxShadow: '0 0 18px 1px rgb(var(--glow-a) / 0.35)',
+        }}
       />
     </>
   )

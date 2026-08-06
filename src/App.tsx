@@ -5,6 +5,7 @@ import { ScrollProgress } from './components/ScrollProgress'
 import { ScrollToTop } from './components/ScrollToTop'
 import { BackdropCanvas } from './components/BackdropCanvas'
 import { Cursor } from './components/Cursor'
+import { Curtain } from './components/Curtain'
 import { Home } from './pages/Home'
 import { WorkPage } from './pages/Work'
 import { AboutPage } from './pages/About'
@@ -22,6 +23,7 @@ export default function App() {
       {/* Site-wide warm gradient backdrop for non-hero sections (CSS, theme-aware). */}
       <BackdropCanvas theme={theme} />
       <Cursor />
+      <Curtain />
 
       <a
         href="#main"
