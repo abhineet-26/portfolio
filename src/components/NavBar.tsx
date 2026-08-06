@@ -48,7 +48,7 @@ export function NavBar({ theme, onToggleTheme }: NavBarProps) {
         borderBottom: `1px solid ${scrolled ? 'rgb(var(--hairline) / 0.1)' : 'transparent'}`,
       }}
     >
-      <nav aria-label="Primary" className="shell flex h-16 items-center justify-between sm:h-20">
+      <nav aria-label="Primary" className="shell flex h-16 items-center justify-between gap-4 sm:h-20">
         <Link
           to="/"
           className="group flex items-center gap-2.5 transition-opacity hover:opacity-70"
@@ -71,7 +71,7 @@ export function NavBar({ theme, onToggleTheme }: NavBarProps) {
           </span>
         </Link>
 
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden flex-1 items-center justify-center gap-10 md:flex">
           {nav.map((link) => {
             const isActive = isHome
               ? activeId === link.href.slice(1)
@@ -81,7 +81,7 @@ export function NavBar({ theme, onToggleTheme }: NavBarProps) {
                 <NavLink
                   to={toPath(link.href)}
                   aria-current={isActive ? 'true' : undefined}
-                  className="relative block px-4 py-2 text-sm transition-colors duration-300"
+                  className="relative block px-2 py-2 text-sm transition-colors duration-300"
                   style={{ color: isActive ? 'rgb(var(--text-primary))' : 'rgb(var(--text-muted))' }}
                 >
                   {link.label}

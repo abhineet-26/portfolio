@@ -253,6 +253,19 @@
     animation: soft-float 7s ease-in-out infinite;
   }
 
+  /* Bazil-style hollow headline: transparent fill with a dark stroke by
+     default; fills solid (theme text colour) on hover. */
+  .hollow-text {
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 2px rgb(var(--text-primary));
+    color: transparent;
+    transition: -webkit-text-fill-color 0.25s ease, color 0.25s ease;
+  }
+  .hollow-text:hover {
+    -webkit-text-fill-color: rgb(var(--text-primary));
+    color: rgb(var(--text-primary));
+  }
+
   /* Infinite marquee band (Bazil-style). */
   @keyframes marquee {
     0% { transform: translateX(0); }

@@ -82,6 +82,8 @@ export const hero = {
     'wrapping it in',
     'deterministic code.',
   ],
+  // Hero tagline shown in the marquee band beneath the hero headline.
+  tagline: 'Demystifying AI by wrapping it in deterministic code.',
   subheading:
     'I build high-performance, fallback-safe web systems — where generative models meet rock-solid architecture. Software Engineering Intern @ Infosys. Google Cloud Legend.',
   credibility: [
