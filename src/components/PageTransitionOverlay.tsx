@@ -14,11 +14,14 @@ import { motion, useReducedMotion } from 'framer-motion'
  * blocks interaction. Reduced-motion users get a plain instant fade.
  */
 
-const EASE = [0.76, 0, 0.24, 1] as const
+const EASE = [0.65, 0, 0.35, 1] as const
+// Slower, smooth transitions (per request). Each phase is this long; the
+// cover + uncover sequence runs sequentially via AnimatePresence mode="wait".
+const DURATION = 0.95
 
 function SplitCurtain() {
   // Two triangle panels meeting on a diagonal; they slide apart (up-left /
-  // down-right) to uncover, and together to cover.
+  // down-right) to uncover — outward, like the hero opens.
   return (
     <div className="absolute inset-0">
       <motion.div
@@ -30,7 +33,7 @@ function SplitCurtain() {
         initial={{ x: 0, y: 0 }}
         animate={{ x: '-100%', y: '-100%' }}
         exit={{ x: 0, y: 0 }}
-        transition={{ duration: 0.7, ease: EASE }}
+        transition={{ duration: DURATION, ease: EASE }}
       />
       <motion.div
         className="absolute inset-0"
@@ -41,7 +44,7 @@ function SplitCurtain() {
         initial={{ x: 0, y: 0 }}
         animate={{ x: '100%', y: '100%' }}
         exit={{ x: 0, y: 0 }}
-        transition={{ duration: 0.7, ease: EASE }}
+        transition={{ duration: DURATION, ease: EASE }}
       />
       {/* thin glowing seam along the diagonal for a bit of polish */}
       <motion.div
@@ -51,21 +54,23 @@ function SplitCurtain() {
         initial={{ opacity: 0.9, scaleX: 1 }}
         animate={{ opacity: 0, scaleX: 0 }}
         exit={{ opacity: 0.9, scaleX: 1 }}
-        transition={{ duration: 0.7, ease: EASE }}
+        transition={{ duration: DURATION, ease: EASE }}
       />
     </div>
   )
 }
 
 function IrisCurtain() {
+  // IRIS-OUT: a circle grows from the centre outward, revealing the page
+  // radially (aperture opening). 0% = fully covered, 150% = fully revealed.
   return (
     <motion.div
       className="absolute inset-0"
       style={{ background: 'rgb(var(--surface))' }}
-      initial={{ clipPath: 'circle(150% at 50% 50%)' }}
-      animate={{ clipPath: 'circle(0% at 50% 50%)' }}
-      exit={{ clipPath: 'circle(150% at 50% 50%)' }}
-      transition={{ duration: 0.7, ease: EASE }}
+      initial={{ clipPath: 'circle(0% at 50% 50%)' }}
+      animate={{ clipPath: 'circle(150% at 50% 50%)' }}
+      exit={{ clipPath: 'circle(0% at 50% 50%)' }}
+      transition={{ duration: DURATION, ease: EASE }}
     />
   )
 }
