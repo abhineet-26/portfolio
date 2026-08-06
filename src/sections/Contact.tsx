@@ -39,7 +39,7 @@ export function Contact() {
           </h2>
           <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted">{contact.body}</p>
           <a
-            href={meta.resumeUrl}
+            href={`${import.meta.env.BASE_URL}${meta.resumeUrl}`}
             download
             className="btn-primary mt-10 group"
             style={{ backgroundColor: 'rgb(var(--glow-a))', color: 'rgb(var(--ink-950, 7 8 11))' }}

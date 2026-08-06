@@ -75,7 +75,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
 
       <div className="mt-7 overflow-hidden rounded-xl border" style={{ borderColor: 'rgb(var(--hairline) / 0.14)' }}>
         <img
-          src={project.image}
+          src={`${import.meta.env.BASE_URL}${project.image}`}
           alt={project.imageAlt}
           loading="lazy"
           className="aspect-[16/8] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"

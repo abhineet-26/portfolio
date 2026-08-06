@@ -35,7 +35,7 @@ export function Hero() {
           transition={{ duration: 1.2, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
         >
           <img
-            src={meta.avatar}
+            src={`${import.meta.env.BASE_URL}${meta.avatar}`}
             alt="Portrait of Abhineet"
             className="h-[62svh] w-auto max-w-none object-contain drop-shadow-[0_30px_60px_rgba(0,0,0,0.45)]"
             style={{ filter: 'drop-shadow(0 0 50px rgb(var(--glow-a) / 0.3))' }}

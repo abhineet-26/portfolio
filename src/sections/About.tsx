@@ -53,7 +53,7 @@ export function About() {
                 style={{ borderColor: 'rgb(var(--hairline) / 0.14)' }}
               >
                 <img
-                  src={meta.avatar}
+                  src={`${import.meta.env.BASE_URL}${meta.avatar}`}
                   alt={about.avatarAlt}
                   className="aspect-[4/5] w-full object-cover"
                   loading="lazy"
