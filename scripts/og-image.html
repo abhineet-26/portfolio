@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500&family=JetBrains+Mono:wght@400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body {
+        width: 1200px; height: 630px; background: #07080b; color: #f4f6fb;
+        font-family: 'Inter Tight', sans-serif; position: relative; overflow: hidden;
+      }
+      .glow {
+        position: absolute; width: 900px; height: 900px; border-radius: 50%;
+        left: 55%; top: -320px; filter: blur(90px);
+        background: radial-gradient(circle, rgba(56,189,248,0.22), rgba(165,180,252,0.10) 45%, transparent 68%);
+      }
+      .wrap { position: relative; padding: 76px 84px 92px; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+      .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 17px; letter-spacing: 0.32em; text-transform: uppercase; color: #949eb2; }
+      h1 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 82px; line-height: 1.02; letter-spacing: -0.045em; max-width: 1000px; }
+      .grad { background: linear-gradient(100deg, #f4f6fb 10%, #7dd3fc 55%, #a5b4fc 92%); -webkit-background-clip: text; color: transparent; }
+      .row { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
+      .name { font-family: 'Instrument Serif', serif; font-size: 40px; letter-spacing: -0.04em; }
+      .name span { color: #7dd3fc; }
+      .links { font-family: 'JetBrains Mono', monospace; font-size: 17px; color: #949eb2; text-align: right; line-height: 1.9; }
+      .rule { height: 1px; background: rgba(226,232,240,0.12); margin: 34px 0 26px; }
+    </style>
+  </head>
+  <body>
+    <div class="glow"></div>
+    <div class="wrap">
+      <div class="eyebrow">Software Engineer &amp; Researcher</div>
+      <div>
+        <h1>Solving Societal Challenges Through <span class="grad">Scalable AI &amp; Software Architecture.</span></h1>
+        <div class="rule"></div>
+        <div class="row">
+          <div class="name">Abhineet<span>.</span></div>
+          <div class="links">github.com/abhineet-26<br />linkedin.com/in/abhineet-ai-dev</div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="image" href="/projects/emergix.png" />
+    <link rel="canonical" href="%VITE_SITE_URL%/" />
+
+    <title>Abhineet — Software Engineer &amp; Researcher</title>
+    <meta
+      name="description"
+      content="Portfolio of Abhineet, a software engineer and researcher building high-performance systems and AI/ML applications. Explore projects, skills, and experience."
+    />
+    <meta name="author" content="Abhineet" />
+    <meta name="theme-color" content="#07080b" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Abhineet" />
+    <meta property="og:title" content="Abhineet — Software Engineer &amp; Researcher" />
+    <meta
+      property="og:description"
+      content="Portfolio of Abhineet, a software engineer and researcher building high-performance systems and AI/ML applications. Explore projects, skills, and experience."
+    />
+    <meta property="og:url" content="%VITE_SITE_URL%/" />
+    <meta property="og:image" content="%VITE_SITE_URL%/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Abhineet — Solving Societal Challenges Through Scalable AI &amp; Software Architecture."
+    />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Abhineet — Software Engineer &amp; Researcher" />
+    <meta
+      name="twitter:description"
+      content="Portfolio of Abhineet, a software engineer and researcher building high-performance systems and AI/ML applications. Explore projects, skills, and experience."
+    />
+    <meta name="twitter:image" content="%VITE_SITE_URL%/og-image.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+
+    <script>
+      // Applied before paint so the dark-first theme never flashes.
+      ;(function () {
+        try {
+          var stored = localStorage.getItem('abhineet-portfolio-theme')
+          var theme =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: light)').matches
+                ? 'light'
+                : 'dark'
+          document.documentElement.classList.toggle('dark', theme === 'dark')
+          document.documentElement.style.colorScheme = theme
+        } catch (error) {
+          document.documentElement.classList.add('dark')
+        }
+      })()
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Abhineet",
+        "jobTitle": "Software Engineer & Researcher",
+        "email": "mailto:abhi040307@gmail.com",
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "C. V. Raman Global University"
+        },
+        "sameAs": [
+          "https://linkedin.com/in/abhineet-ai-dev",
+          "https://github.com/abhineet-26"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

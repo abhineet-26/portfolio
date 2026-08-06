@@ -1,0 +1,49 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  darkMode: 'class',
+  content: ['./index.html', './src/**/*.{ts,tsx}'],
+  theme: {
+    extend: {
+      colors: {
+        ink: {
+          950: '#07080b',
+          900: '#0b0d12',
+          800: '#11141b',
+          700: '#191d27',
+          600: '#242a37',
+        },
+        accent: {
+          DEFAULT: '#7dd3fc',
+          soft: '#a5b4fc',
+          warm: '#fbbf24',
+        },
+      },
+      fontFamily: {
+        display: ['"Instrument Serif"', 'ui-serif', 'Georgia', 'serif'],
+        sans: ['"Inter Tight"', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+      },
+      letterSpacing: {
+        tightest: '-0.045em',
+      },
+      maxWidth: {
+        shell: '78rem',
+      },
+      keyframes: {
+        'fade-up': {
+          '0%': { opacity: '0', transform: 'translateY(14px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        marquee: {
+          '0%': { transform: 'translateX(0)' },
+          '100%': { transform: 'translateX(-50%)' },
+        },
+      },
+      animation: {
+        'fade-up': 'fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both',
+        marquee: 'marquee 38s linear infinite',
+      },
+    },
+  },
+  plugins: [],
+}

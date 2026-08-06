@@ -1,0 +1,247 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --surface: 250 250 249;
+    --surface-raised: 255 255 255;
+    --hairline: 15 23 42;
+    --text-primary: 12 14 20;
+    --text-muted: 82 89 104;
+    --glow-a: 229 139 88; /* E58B58 warm accent */
+    --glow-b: 244 175 122; /* warmer companion */
+    /* page gradient (light mode): warm cream base with soft amber blooms */
+    --bg-base: 250 248 244;
+    --bg-bloom-1: 232 146 94; /* amber */
+    --bg-bloom-2: 247 186 134; /* peach */
+    --bg-bloom-3: 150 110 230; /* violet */
+    --bg-bloom-strength: 0.5;
+    --bg-vignette: 250 248 244;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --surface: 7 8 11;
+    --surface-raised: 17 20 27;
+    --hairline: 226 232 240;
+    --text-primary: 244 246 251;
+    --text-muted: 150 160 178;
+    --glow-a: 232 146 94; /* E58B58-ish, lifted for dark */
+    --glow-b: 247 186 134;
+    /* page gradient (dark mode): deep charcoal base with warm amber blooms */
+    --bg-base: 8 9 13;
+    --bg-bloom-1: 229 139 88;
+    --bg-bloom-2: 247 186 134;
+    --bg-bloom-3: 142 103 222; /* violet */
+    --bg-bloom-strength: 0.45;
+    --bg-vignette: 6 7 10;
+  }
+
+  * {
+    border-color: rgb(var(--hairline) / 0.1);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+
+  body {
+    margin: 0;
+    /* Base color comes from the fixed BackdropCanvas (interactive silk); keep
+       body transparent so the backdrop shows through behind all sections. */
+    background-color: transparent;
+    color: rgb(var(--text-primary));
+    font-family: theme('fontFamily.sans');
+    font-synthesis-weight: none;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background-color: rgb(var(--glow-a) / 0.3);
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--glow-a));
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-[82rem] px-6 sm:px-8 lg:px-12;
+  }
+
+  .section-shell {
+    @apply relative scroll-mt-24 py-28 sm:py-36;
+  }
+
+  .surface-raised {
+    background-color: rgb(var(--surface-raised) / 0.72);
+  }
+
+  /* Card hover: lift up + warm border + soft shadow (works in light & dark). */
+  .card-hover {
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.5s ease, box-shadow 0.4s ease, background-color 0.5s ease;
+    will-change: transform, translate;
+    /* Continuous gentle float loop (uses `translate` so it never fights the
+       `transform`-based hover lift or the project card's 3D tilt). */
+    animation: card-float 7s ease-in-out infinite;
+  }
+  .card-hover:nth-child(2n) { animation-delay: -2.3s; }
+  .card-hover:nth-child(3n) { animation-delay: -4.1s; }
+  .card-hover:hover {
+    transform: translateY(-6px);
+    border-color: rgb(var(--glow-a) / 0.45);
+    box-shadow: 0 22px 50px -28px rgb(var(--glow-a) / 0.5);
+    animation-play-state: paused;
+  }
+  @keyframes card-float {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -6px; }
+  }
+
+  .display-heading {
+    @apply font-display font-normal tracking-tightest;
+  }
+
+  .btn-primary {
+    @apply relative inline-flex items-center gap-2 overflow-hidden rounded-full px-7 py-3.5 text-sm font-medium transition-transform duration-300 hover:-translate-y-0.5;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background-image: linear-gradient(
+      100deg,
+      rgb(var(--text-primary)) 12%,
+      rgb(var(--glow-a)) 52%,
+      rgb(var(--glow-b)) 88%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .warm-glow {
+    background:
+      radial-gradient(circle, rgb(var(--glow-a) / 0.18) 0%, rgb(var(--glow-b) / 0.08) 42%, transparent 68%);
+  }
+
+  /* Site-wide warm gradient backdrop (non-hero). CSS only, theme-aware. */
+  .page-gradient {
+    position: absolute;
+    inset: 0;
+    background-color: rgb(var(--bg-base));
+  }
+  .page-gradient-bloom {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(120px);
+    will-change: transform, opacity;
+    animation: bg-breathe 9s ease-in-out infinite;
+  }
+  .page-gradient-bloom-a {
+    width: 52vw;
+    height: 52vw;
+    top: -14vw;
+    right: -8vw;
+    background: radial-gradient(circle, rgb(var(--bg-bloom-1) / var(--bg-bloom-strength)), transparent 70%);
+    animation: bg-drift-a 26s ease-in-out infinite, bg-breathe 9s ease-in-out infinite;
+  }
+  .page-gradient-bloom-b {
+    width: 50vw;
+    height: 50vw;
+    bottom: -16vw;
+    left: -10vw;
+    background: radial-gradient(circle, rgb(var(--bg-bloom-2) / var(--bg-bloom-strength)), transparent 72%);
+    animation: bg-drift-b 32s ease-in-out infinite, bg-breathe 9s ease-in-out 1.6s infinite;
+  }
+  .page-gradient-bloom-c {
+    width: 38vw;
+    height: 38vw;
+    top: 44%;
+    left: 48%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgb(var(--bg-bloom-1) / calc(var(--bg-bloom-strength) * 0.7)), transparent 70%);
+    animation: bg-drift-c 38s ease-in-out infinite, bg-breathe 9s ease-in-out 3.1s infinite;
+  }
+  .page-gradient-bloom-d {
+    width: 40vw;
+    height: 40vw;
+    top: 8%;
+    left: -6vw;
+    background: radial-gradient(circle, rgb(var(--bg-bloom-3) / calc(var(--bg-bloom-strength) * 0.8)), transparent 70%);
+    animation: bg-drift-d 34s ease-in-out infinite, bg-breathe 9s ease-in-out 4.5s infinite;
+  }
+  .page-gradient-vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(120% 90% at 50% 0%, transparent 50%, rgb(var(--bg-vignette) / 0.6) 100%);
+    pointer-events: none;
+  }
+  @keyframes bg-drift-a {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(-4vw, 6vw, 0); }
+  }
+  @keyframes bg-drift-b {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(5vw, -4vw, 0); }
+  }
+  @keyframes bg-drift-c {
+    0%, 100% { transform: translate(-50%, -50%) translate3d(0, 0, 0); }
+    50% { transform: translate(-50%, -50%) translate3d(3vw, 3vw, 0); }
+  }
+  @keyframes bg-drift-d {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(4vw, 3vw, 0); }
+  }
+  /* Continuous "breathing" glow loop so the backdrop always feels alive. */
+  @keyframes bg-breathe {
+    0%, 100% { opacity: 0.72; }
+    50% { opacity: 1; }
+  }
+  .page-gradient-bloom-a { animation-delay: 0s, 0s; }
+  .page-gradient-bloom-b { animation-delay: 0s, 1.6s; }
+  .page-gradient-bloom-c { animation-delay: 0s, 3.1s; }
+  .page-gradient-bloom-d { animation-delay: 0s, 4.5s; }
+
+  /* Gentle always-on float for section headings. */
+  @keyframes soft-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  .section-shell .display-heading {
+    animation: soft-float 7s ease-in-out infinite;
+  }
+}
