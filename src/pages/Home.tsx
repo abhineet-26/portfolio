@@ -1,18 +1,16 @@
 import { Hero } from '../sections/Hero'
-import { Marquee } from '../components/Marquee'
 import { Reveal } from '../components/Reveal'
 import { Link } from 'react-router-dom'
 import { PageTransition } from '../components/PageTransition'
 
 /**
- * Home: Bazil-style layered hero (silk + centered cutout) followed by a
- * marquee band and condensed previews that link deeper into the site.
+ * Home: Bazil-style layered hero (silk + centered cutout, heading only),
+ * followed by condensed previews that link deeper into the site.
  */
 export function Home() {
   return (
     <PageTransition variant="home">
       <Hero />
-      <Marquee text="Demystifying AI by wrapping it in deterministic code." repeat={4} />
 
       <section className="section-shell">
         <Reveal>
@@ -43,3 +41,4 @@ export function Home() {
 }
 
 export default Home
+
