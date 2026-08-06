@@ -18,7 +18,7 @@ export function Hero() {
         {/* Bazil-style layered hero: huge headline behind, cutout portrait in front,
             text reading on both sides of the centered avatar. */}
         <motion.h1
-          className="pointer-events-none relative z-0 select-none font-display text-[13vw] font-semibold leading-[0.95] tracking-tightest sm:text-[9vw] lg:text-[7.5rem]"
+          className="pointer-events-none relative z-0 mx-auto w-[80%] max-w-[1400px] select-none text-center font-display text-[15vw] font-semibold leading-[0.92] tracking-tightest sm:text-[11vw] lg:text-[9rem]"
           initial={reduceMotion ? undefined : { opacity: 0 }}
           animate={reduceMotion ? undefined : { opacity: 1 }}
           transition={{ duration: 1 }}

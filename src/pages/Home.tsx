@@ -11,7 +11,7 @@ export function Home() {
   return (
     <>
       <Hero />
-      <Marquee text="Demystifying AI" repeat={5} />
+      <Marquee text="Demystifying AI by wrapping it in deterministic code." repeat={4} />
 
       <section className="section-shell">
         <Reveal>
