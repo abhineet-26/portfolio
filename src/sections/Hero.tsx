@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
 import { hero, meta } from '../content/site'
 import { HeroCanvas } from '../components/HeroCanvas'
 import { Marquee } from '../components/Marquee'
@@ -8,6 +9,34 @@ import { useTheme } from '../hooks/useTheme'
 export function Hero() {
   const reduceMotion = useReducedMotion()
   const { theme } = useTheme()
+
+  // Cursor parallax for the avatar: shifts up to ~8px horizontally and ~5px
+  // vertically toward the pointer, eased with a lerp for smoothness.
+  const [parallax, setParallax] = useState({ x: 0, y: 0 })
+  const target = useRef({ x: 0, y: 0 })
+  const current = useRef({ x: 0, y: 0 })
+  const rafId = useRef(0)
+
+  useEffect(() => {
+    if (reduceMotion) return
+    const onMove = (e: PointerEvent) => {
+      const nx = (e.clientX / window.innerWidth) * 2 - 1 // -1..1
+      const ny = (e.clientY / window.innerHeight) * 2 - 1 // -1..1
+      target.current = { x: nx * 8, y: ny * 5 }
+    }
+    const tick = () => {
+      current.current.x += (target.current.x - current.current.x) * 0.08
+      current.current.y += (target.current.y - current.current.y) * 0.08
+      setParallax({ x: current.current.x, y: current.current.y })
+      rafId.current = requestAnimationFrame(tick)
+    }
+    window.addEventListener('pointermove', onMove)
+    rafId.current = requestAnimationFrame(tick)
+    return () => {
+      window.removeEventListener('pointermove', onMove)
+      cancelAnimationFrame(rafId.current)
+    }
+  }, [reduceMotion])
 
   return (
     <section
@@ -38,10 +67,12 @@ export function Hero() {
           </span>
         </motion.div>
 
-        {/* Centred, bottom-aligned cutout portrait. */}
+        {/* Centred, bottom-aligned cutout portrait (parallax-follows-cursor). */}
         <motion.div
           className="pointer-events-none absolute bottom-0 left-1/2 z-20"
-          style={{ transform: 'translate(-44%, 0)' }}
+          style={{
+            transform: `translate(-44%, 0) translate(${parallax.x}px, ${parallax.y}px)`,
+          }}
           initial={reduceMotion ? undefined : { opacity: 0 }}
           animate={reduceMotion ? undefined : { opacity: 1 }}
           transition={{ duration: 1.2, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
