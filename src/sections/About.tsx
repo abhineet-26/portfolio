@@ -10,11 +10,12 @@ export function About() {
 
         <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Text + cards (left, wider) */}
-          <div className="lg:col-span-7">
+          {/* Text (left, matches the avatar height beside it) */}
+          <div className="flex flex-col justify-center lg:col-span-7">
             {about.paragraphs.map((paragraph, index) => (
               <Reveal key={paragraph} delay={index * 0.1}>
                 <p
-                  className={`text-xl leading-relaxed sm:text-2xl ${index > 0 ? 'mt-7' : ''}`}
+                  className={`text-xl leading-[1.45] sm:text-2xl lg:text-[1.5rem] ${index > 0 ? 'mt-5' : ''}`}
                   style={{
                     color: index === 0 ? 'rgb(var(--text-primary))' : 'rgb(var(--text-muted))',
                   }}
@@ -23,26 +24,6 @@ export function About() {
                 </p>
               </Reveal>
             ))}
-
-            {/* Highlight cards moved BELOW the text (per request). */}
-            <div className="mt-10 grid gap-4 sm:grid-cols-2">
-              {about.highlights.map((highlight, index) => (
-                <Reveal key={highlight.value} delay={0.15 + index * 0.1}>
-                  <div
-                    className="card-hover h-full rounded-2xl border p-7"
-                    style={{
-                      borderColor: 'rgb(var(--hairline) / 0.12)',
-                      backgroundColor: 'rgb(var(--surface-raised) / 0.5)',
-                    }}
-                  >
-                    <dt className="font-display text-4xl leading-none text-gradient sm:text-5xl">
-                      {highlight.value}
-                    </dt>
-                    <dd className="mt-3 text-base leading-relaxed text-muted">{highlight.label}</dd>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
           </div>
 
           {/* Portrait (right) */}
