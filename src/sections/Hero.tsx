@@ -50,7 +50,7 @@ export function Hero() {
             src={`${import.meta.env.BASE_URL}${meta.avatar}`}
             alt="Portrait of Abhineet"
             className="h-[88svh] w-auto max-w-none object-contain drop-shadow-[0_30px_60px_rgba(0,0,0,0.45)]"
-            style={{ filter: 'drop-shadow(0 0 50px rgb(var(--glow-a) / 0.3))' }}
+            style={{ filter: 'drop-shadow(0 0 50px rgb(var(--glow-a) / 0.3))', transform: 'scale(1.18)', transformOrigin: 'bottom center' }}
           />
         </motion.div>
 
