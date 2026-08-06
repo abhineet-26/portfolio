@@ -17,17 +17,18 @@ export function Hero() {
       <HeroCanvas theme={theme} />
 
       {/* Layered hero:
-          - "Web Developer" sits BEHIND the avatar's head, its bottom tip just
-            behind the eyes (z-10).
+          - "Web Developer" sits BEHIND the avatar (z-10). The opaque cutout
+            naturally hides the text where they overlap, so it reads as
+            transparent over the avatar.
           - The cutout portrait is centred + bottom-aligned (z-20).
           - "& ML Engineer" sits IN FRONT of the avatar's chest (z-30).
           - Side buttons (Projects / About) flank the avatar.
-          Each line is frosted-glass text. The tagline marquee forms the
-          boundary with the page below. */}
+          Both lines are filled white (hover -> black). The tagline marquee
+          forms the boundary with the page below. */}
       <div className="relative z-10 h-[92svh] w-full">
         {/* "Web Developer" — behind the head, bottom tip just above the eyes. */}
         <motion.div
-          className="pointer-events-none absolute inset-x-0 bottom-[50%] z-10 flex justify-center text-center"
+          className="pointer-events-none absolute inset-x-0 bottom-[51%] z-10 flex justify-center text-center"
           initial={reduceMotion ? undefined : { opacity: 0, y: -10 }}
           animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
           transition={{ duration: 1 }}
@@ -68,16 +69,16 @@ export function Hero() {
         {/* Side navigation buttons flanking the avatar. */}
         <Link
           to="/work"
-          className="group absolute bottom-[18%] left-[4%] z-40 flex items-center gap-2 rounded-full border px-6 py-3 text-sm font-medium backdrop-blur-md transition-colors duration-300 hover:bg-[rgb(var(--glow-a)/0.15)] sm:left-[8%]"
-          style={{ borderColor: 'rgb(var(--hairline) / 0.22)', color: 'rgb(var(--text-primary))' }}
+          className="group absolute bottom-[18%] left-[4%] z-40 flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold shadow-lg transition-colors duration-300 hover:bg-white/90 sm:left-[8%]"
+          style={{ backgroundColor: '#ffffff', color: '#0b0e1a' }}
         >
           <span aria-hidden className="transition-transform duration-300 group-hover:-translate-x-1">←</span>
           Projects
         </Link>
         <Link
           to="/about"
-          className="group absolute bottom-[18%] right-[4%] z-40 flex items-center gap-2 rounded-full border px-6 py-3 text-sm font-medium backdrop-blur-md transition-colors duration-300 hover:bg-[rgb(var(--glow-a)/0.15)] sm:right-[8%]"
-          style={{ borderColor: 'rgb(var(--hairline) / 0.22)', color: 'rgb(var(--text-primary))' }}
+          className="group absolute bottom-[18%] right-[4%] z-40 flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold shadow-lg transition-colors duration-300 hover:bg-white/90 sm:right-[8%]"
+          style={{ backgroundColor: '#ffffff', color: '#0b0e1a' }}
         >
           About
           <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">→</span>
