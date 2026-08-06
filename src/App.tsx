@@ -1,11 +1,12 @@
 import { Routes, Route, useLocation, Navigate } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
+import { useEffect, useState } from 'react'
 import { NavBar } from './components/NavBar'
 import { ScrollProgress } from './components/ScrollProgress'
 import { ScrollToTop } from './components/ScrollToTop'
 import { BackdropCanvas } from './components/BackdropCanvas'
 import { Cursor } from './components/Cursor'
-import { PageTransitionOverlay } from './components/PageTransitionOverlay'
+import { PageTransitionOverlay, type TransitionStage, type TransitionShape } from './components/PageTransitionOverlay'
 import { Home } from './pages/Home'
 import { WorkPage } from './pages/Work'
 import { AboutPage } from './pages/About'
@@ -17,6 +18,34 @@ import { useTheme } from './hooks/useTheme'
 export default function App() {
   const { theme, toggleTheme } = useTheme()
   const location = useLocation()
+  const reduceMotion =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  // The page only swaps at cover-complete, so the curtain always hides the
+  // swap and can never leave the screen stuck black.
+  const [displayLocation, setDisplayLocation] = useState(location)
+  const [stage, setStage] = useState<TransitionStage>('idle')
+  const [shape, setShape] = useState<TransitionShape>(
+    location.pathname === '/' ? 'split' : 'iris',
+  )
+
+  useEffect(() => {
+    if (location.pathname === displayLocation.pathname) return
+    const nextShape: TransitionShape = location.pathname === '/' ? 'split' : 'iris'
+    if (reduceMotion) {
+      setDisplayLocation(location)
+      return
+    }
+    setShape(nextShape)
+    setStage('cover')
+  }, [location, displayLocation, reduceMotion])
+
+  const handleCovered = () => {
+    setDisplayLocation(location)
+    setStage('reveal')
+  }
+  const handleRevealed = () => setStage('idle')
 
   return (
     <>
@@ -38,7 +67,7 @@ export default function App() {
 
       <main id="main" className="relative z-10">
         <AnimatePresence mode="wait">
-          <Routes location={location} key={location.pathname}>
+          <Routes location={displayLocation} key={displayLocation.pathname}>
             <Route path="/" element={<Home />} />
             <Route path="/work" element={<WorkPage />} />
             <Route path="/about" element={<AboutPage />} />
@@ -52,9 +81,13 @@ export default function App() {
 
       {/* Full-screen route transition curtain (split for hero, iris for the rest).
           Rendered above page content, below the custom cursor. */}
-      <AnimatePresence mode="wait">
-        <PageTransitionOverlay key={location.pathname} pathname={location.pathname} />
-      </AnimatePresence>
+      <PageTransitionOverlay
+        stage={stage}
+        shape={shape}
+        reduceMotion={reduceMotion}
+        onCovered={handleCovered}
+        onRevealed={handleRevealed}
+      />
     </>
   )
 }
