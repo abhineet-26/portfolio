@@ -63,7 +63,7 @@ export const meta = {
   shortName: 'Abhi',
   url: 'https://abhineet-26.github.io/portfolio/',
   resumeUrl: 'Professional_Resume.pdf',
-  avatar: 'avatar.png',
+  avatar: 'avatar-cutout.png',
 } as const
 
 export const nav: NavLink[] = [

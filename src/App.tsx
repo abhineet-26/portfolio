@@ -1,23 +1,27 @@
+import { Routes, Route, useLocation, Navigate } from 'react-router-dom'
+import { AnimatePresence } from 'framer-motion'
 import { NavBar } from './components/NavBar'
 import { ScrollProgress } from './components/ScrollProgress'
+import { ScrollToTop } from './components/ScrollToTop'
 import { BackdropCanvas } from './components/BackdropCanvas'
-import { Hero } from './sections/Hero'
-import { About } from './sections/About'
-import { Skills } from './sections/Skills'
-import { Experience } from './sections/Experience'
-import { Work } from './sections/Work'
-import { Certifications } from './sections/Certifications'
-import { Leadership } from './sections/Leadership'
-import { Contact } from './sections/Contact'
+import { Cursor } from './components/Cursor'
+import { Home } from './pages/Home'
+import { WorkPage } from './pages/Work'
+import { AboutPage } from './pages/About'
+import { SkillsPage } from './pages/Skills'
+import { CertificationsPage } from './pages/Certifications'
+import { ContactPage } from './pages/Contact'
 import { useTheme } from './hooks/useTheme'
 
 export default function App() {
   const { theme, toggleTheme } = useTheme()
+  const location = useLocation()
 
   return (
     <>
       {/* Site-wide warm gradient backdrop for non-hero sections (CSS, theme-aware). */}
       <BackdropCanvas theme={theme} />
+      <Cursor />
 
       <a
         href="#main"
@@ -28,19 +32,22 @@ export default function App() {
       </a>
 
       <ScrollProgress />
+      <ScrollToTop />
       <NavBar theme={theme} onToggleTheme={toggleTheme} />
 
       <main id="main" className="relative z-10">
-        <Hero theme={theme} />
-        <About />
-        <Skills />
-        <Experience />
-        <Work />
-        <Certifications />
-        <Leadership />
+        <AnimatePresence mode="wait">
+          <Routes location={location} key={location.pathname}>
+            <Route path="/" element={<Home />} />
+            <Route path="/work" element={<WorkPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/skills" element={<SkillsPage />} />
+            <Route path="/certifications" element={<CertificationsPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </AnimatePresence>
       </main>
-
-      <Contact />
     </>
   )
 }

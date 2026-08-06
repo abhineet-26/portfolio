@@ -244,4 +244,10 @@
   .section-shell .display-heading {
     animation: soft-float 7s ease-in-out infinite;
   }
+
+  /* Infinite marquee band (Bazil-style). */
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
 }

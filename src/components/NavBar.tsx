@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { meta, nav } from '../content/site'
 import { useActiveSection } from '../hooks/useActiveSection'
@@ -10,12 +11,18 @@ interface NavBarProps {
   onToggleTheme: () => void
 }
 
-const SECTION_IDS = nav.map((link) => link.href.slice(1))
+// Map anchor-style hrefs (#work) to real routes (/work).
+const toPath = (href: string) => href.replace(/^#/, '/')
 
 export function NavBar({ theme, onToggleTheme }: NavBarProps) {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
-  const activeId = useActiveSection(SECTION_IDS)
+  const location = useLocation()
+  const isHome = location.pathname === '/'
+  // Active-section highlighting only makes sense on the home page (single scroll).
+  const SECTION_IDS = nav.map((link) => link.href.slice(1))
+  const activeId = useActiveSection(isHome ? SECTION_IDS : [])
+  const activePath = location.pathname
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -42,8 +49,8 @@ export function NavBar({ theme, onToggleTheme }: NavBarProps) {
       }}
     >
       <nav aria-label="Primary" className="shell flex h-16 items-center justify-between sm:h-20">
-        <a
-          href="#top"
+        <Link
+          to="/"
           className="group flex items-center gap-2.5 transition-opacity hover:opacity-70"
           aria-label={`${meta.brand} — back to top`}
         >
@@ -62,15 +69,17 @@ export function NavBar({ theme, onToggleTheme }: NavBarProps) {
             {meta.brand}
             <span className="text-[rgb(var(--glow-a))]">.</span>
           </span>
-        </a>
+        </Link>
 
         <ul className="hidden items-center gap-1 md:flex">
           {nav.map((link) => {
-            const isActive = activeId === link.href.slice(1)
+            const isActive = isHome
+              ? activeId === link.href.slice(1)
+              : activePath === toPath(link.href)
             return (
               <li key={link.href}>
-                <a
-                  href={link.href}
+                <NavLink
+                  to={toPath(link.href)}
                   aria-current={isActive ? 'true' : undefined}
                   className="relative block px-4 py-2 text-sm transition-colors duration-300"
                   style={{ color: isActive ? 'rgb(var(--text-primary))' : 'rgb(var(--text-muted))' }}
@@ -84,7 +93,7 @@ export function NavBar({ theme, onToggleTheme }: NavBarProps) {
                       transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                     />
                   )}
-                </a>
+                </NavLink>
               </li>
             )
           })}
@@ -125,14 +134,14 @@ export function NavBar({ theme, onToggleTheme }: NavBarProps) {
         <ul className="shell flex flex-col gap-1 py-6">
           {nav.map((link) => (
             <li key={link.href}>
-              <a
-                href={link.href}
+              <Link
+                to={toPath(link.href)}
                 onClick={() => setMenuOpen(false)}
                 className="block border-b py-4 font-display text-2xl tracking-tightest"
                 style={{ borderColor: 'rgb(var(--hairline) / 0.08)' }}
               >
                 {link.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
