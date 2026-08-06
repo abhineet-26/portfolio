@@ -1,12 +1,23 @@
 import { about } from '../content/site'
 import { Reveal } from '../components/Reveal'
 import { SectionHeading } from '../components/SectionHeading'
+import { Typewriter } from '../components/Typewriter'
 
 export function About() {
   return (
     <section id="about" className="section-shell" aria-labelledby="about-heading">
       <div className="shell">
-        <SectionHeading index="01" eyebrow="Profile" title={about.heading} id="about-heading" />
+        <SectionHeading
+          index="01"
+          eyebrow="Profile"
+          title={
+            <Typewriter
+              steps={['Hello...', 'I am Abhineet.']}
+              className="font-boxy"
+            />
+          }
+          id="about-heading"
+        />
 
         <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Text + cards (left, wider) */}

@@ -3,7 +3,7 @@ import { Reveal } from './Reveal'
 interface SectionHeadingProps {
   index: string
   eyebrow: string
-  title: string
+  title: React.ReactNode
   id?: string
 }
 
