@@ -20,6 +20,7 @@ export default {
       },
       fontFamily: {
         display: ['"Instrument Serif"', 'ui-serif', 'Georgia', 'serif'],
+        boxy: ['"Archivo"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         sans: ['"Inter Tight"', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
