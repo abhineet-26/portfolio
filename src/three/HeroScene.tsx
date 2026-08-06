@@ -62,6 +62,9 @@ const SILK_FRAG = /* glsl */ `
     vec2 p = (uv - 0.5);
     p.x *= 1.6;
 
+    // Vignette factor (declared first so it can be reused safely).
+    float vig = smoothstep(1.35, 0.1, length(p));
+
     // Time drives an obvious upward flow (scrolling silk).
     float t = uTime * 0.16;
 
@@ -96,7 +99,6 @@ const SILK_FRAG = /* glsl */ `
     col = mix(col, col + uWarm * 0.25, 1.0 - vig);
 
     // Vignette (gentle so edges keep warmth).
-    float vig = smoothstep(1.35, 0.1, length(p));
     col *= mix(0.78, 1.0, vig);
     col += uWarm * uScroll * 0.05;
 
@@ -120,6 +122,13 @@ function SilkBackdrop({ theme, reducedMotion }: { theme: 'dark' | 'light'; reduc
     [],
   )
 
+  // Warm-dark base tuned per theme (set on change, NOT every frame).
+  useEffect(() => {
+    if (matRef.current) {
+      matRef.current.uniforms.uInk.value.set(theme === 'dark' ? '#2a1c12' : '#3a2a1c')
+    }
+  }, [theme])
+
   useFrame((_, delta) => {
     const m = matRef.current
     if (!m) return
@@ -129,7 +138,6 @@ function SilkBackdrop({ theme, reducedMotion }: { theme: 'dark' | 'light'; reduc
     m.uniforms.uPointer.value.copy(ptr.current)
     const target = Math.min(window.scrollY / window.innerHeight, 1)
     m.uniforms.uScroll.value += (target - m.uniforms.uScroll.value) * 0.08
-    m.uniforms.uInk.value.set(theme === 'dark' ? '#07080b' : '#0b0d12')
   })
 
   return (
