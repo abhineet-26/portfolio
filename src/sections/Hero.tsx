@@ -69,7 +69,7 @@ export function Hero() {
         {/* Side navigation buttons flanking the avatar. */}
         <Link
           to="/work"
-          className="group absolute bottom-[18%] left-[4%] z-40 flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold shadow-lg transition-colors duration-300 hover:bg-white/90 sm:left-[8%]"
+          className="group absolute bottom-[18%] left-[calc(4%+25px)] z-40 flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold shadow-lg transition-colors duration-300 hover:bg-white/90 sm:left-[calc(8%+25px)]"
           style={{ backgroundColor: '#ffffff', color: '#0b0e1a' }}
         >
           <span aria-hidden className="transition-transform duration-300 group-hover:-translate-x-1">←</span>
@@ -77,7 +77,7 @@ export function Hero() {
         </Link>
         <Link
           to="/about"
-          className="group absolute bottom-[18%] right-[4%] z-40 flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold shadow-lg transition-colors duration-300 hover:bg-white/90 sm:right-[8%]"
+          className="group absolute bottom-[18%] right-[calc(4%+25px)] z-40 flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold shadow-lg transition-colors duration-300 hover:bg-white/90 sm:right-[calc(8%+25px)]"
           style={{ backgroundColor: '#ffffff', color: '#0b0e1a' }}
         >
           About
