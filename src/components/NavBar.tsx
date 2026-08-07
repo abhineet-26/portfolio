@@ -84,7 +84,7 @@ export function NavBar({ theme, onToggleTheme }: NavBarProps) {
                   <NavLink
                     to={toPath(link.href)}
                     aria-current={isActive ? 'true' : undefined}
-                    className="font-sf relative block px-2 py-2 text-[0.92rem] font-medium text-white transition-colors duration-300"
+                    className="font-sf relative block px-2 py-2 text-[1.012rem] font-medium text-white transition-colors duration-300"
                     style={{ color: isActive ? 'rgb(var(--text-primary))' : '#ffffff' }}
                   >
                     {link.label}
@@ -141,7 +141,7 @@ export function NavBar({ theme, onToggleTheme }: NavBarProps) {
               <Link
                 to={toPath(link.href)}
                 onClick={() => setMenuOpen(false)}
-                className="font-sf block border-b py-4 font-display text-2xl tracking-tightest text-white"
+                className="font-sf block border-b py-4 font-display text-[1.65rem] tracking-tightest text-white"
                 style={{ borderColor: 'rgb(var(--hairline) / 0.08)' }}
               >
                 {link.label}
