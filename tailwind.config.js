@@ -19,12 +19,11 @@ export default {
         },
       },
       fontFamily: {
-        display: ['"Instrument Serif"', 'ui-serif', 'Georgia', 'serif'],
-        boxy: ['"Archivo"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        // SF Pro stack: renders true SF Pro on Apple devices; falls back to
-        // Segoe UI (Windows) / Roboto (Android) elsewhere. SF Pro is a
-        // proprietary Apple system font and cannot be legally embedded as a
-        // webfont, so a system-font stack is the correct approach.
+        // SF Pro stack — site-wide font. Renders true SF Pro on Apple devices;
+        // falls back to Segoe UI (Windows) / Roboto (Android) elsewhere. SF Pro
+        // is a proprietary Apple system font and cannot be legally embedded as a
+        // webfont, so a system-font stack is the correct approach. Every family
+        // below resolves to this stack so the whole site is SF Pro.
         sf: [
           '"SF Pro Display"',
           '"SF Pro Text"',
@@ -36,8 +35,49 @@ export default {
           'system-ui',
           'sans-serif',
         ],
-        sans: ['"Inter Tight"', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        display: [
+          '"SF Pro Display"',
+          '"SF Pro Text"',
+          '-apple-system',
+          'BlinkMacSystemFont',
+          '"Segoe UI"',
+          'Roboto',
+          'ui-sans-serif',
+          'system-ui',
+          'sans-serif',
+        ],
+        boxy: [
+          '"SF Pro Display"',
+          '"SF Pro Text"',
+          '-apple-system',
+          'BlinkMacSystemFont',
+          '"Segoe UI"',
+          'Roboto',
+          'ui-sans-serif',
+          'system-ui',
+          'sans-serif',
+        ],
+        sans: [
+          '"SF Pro Display"',
+          '"SF Pro Text"',
+          '-apple-system',
+          'BlinkMacSystemFont',
+          '"Segoe UI"',
+          'Roboto',
+          'ui-sans-serif',
+          'system-ui',
+          'sans-serif',
+        ],
+        mono: [
+          '"SF Mono"',
+          '"SF Pro Text"',
+          'ui-monospace',
+          'SFMono-Regular',
+          'Menlo',
+          'Consolas',
+          '"Segoe UI"',
+          'monospace',
+        ],
       },
       letterSpacing: {
         tightest: '-0.045em',
