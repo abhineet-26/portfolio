@@ -89,10 +89,10 @@ export function Hero() {
               className="h-[88svh] w-auto max-w-none object-contain drop-shadow-[0_30px_60px_rgba(0,0,0,0.45)]"
               style={{ filter: 'drop-shadow(0 0 50px rgb(var(--glow-a) / 0.3))' }}
             />
-            {/* Side navigation buttons: ~5px from the cutout edges. */}
+            {/* Side navigation buttons: flush (0px) against the cutout edges. */}
             <Link
               to="/work"
-              className="group pointer-events-auto absolute bottom-[calc(18%-20px)] right-full mr-[2px] z-40 flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold shadow-lg transition-colors duration-300 hover:bg-white/90"
+              className="group pointer-events-auto absolute bottom-[calc(18%-20px)] right-full z-40 flex items-center gap-2 rounded-full px-[34px] py-[22px] text-[0.96rem] font-semibold shadow-lg transition-colors duration-300 hover:bg-white/90"
               style={{ backgroundColor: '#ffffff', color: '#0b0e1a', transform: 'scale(0.847)' }}
             >
               <span aria-hidden className="transition-transform duration-300 group-hover:-translate-x-1">←</span>
@@ -100,7 +100,7 @@ export function Hero() {
             </Link>
             <Link
               to="/about"
-              className="group pointer-events-auto absolute bottom-[calc(18%-20px)] left-full ml-[2px] z-40 flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold shadow-lg transition-colors duration-300 hover:bg-white/90"
+              className="group pointer-events-auto absolute bottom-[calc(18%-20px)] left-full z-40 flex items-center gap-2 rounded-full px-[34px] py-[22px] text-[0.96rem] font-semibold shadow-lg transition-colors duration-300 hover:bg-white/90"
               style={{ backgroundColor: '#ffffff', color: '#0b0e1a', transform: 'scale(0.847)' }}
             >
               About

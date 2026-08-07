@@ -12,13 +12,13 @@
     --text-muted: 82 89 104;
     --glow-a: 229 139 88; /* E58B58 warm accent */
     --glow-b: 244 175 122; /* warmer companion */
-    /* page gradient (light mode): warm cream base with soft amber blooms */
-    --bg-base: 250 248 244;
-    --bg-bloom-1: 232 146 94; /* amber */
-    --bg-bloom-2: 247 186 134; /* peach */
-    --bg-bloom-3: 150 110 230; /* violet */
-    --bg-bloom-strength: 0.55;
-    --bg-vignette: 250 248 244;
+    /* page gradient (light mode): cool neutral base with violet blooms only */
+    --bg-base: 248 247 252;
+    --bg-bloom-1: 167 120 245; /* violet (bright) */
+    --bg-bloom-2: 138 92 232; /* violet */
+    --bg-bloom-3: 167 120 245; /* violet (bright) */
+    --bg-bloom-strength: 0.72;
+    --bg-vignette: 248 247 252;
   }
 
   .dark {
@@ -30,13 +30,13 @@
     --text-muted: 150 160 178;
     --glow-a: 232 146 94; /* E58B58-ish, lifted for dark */
     --glow-b: 247 186 134;
-    /* page gradient (dark mode): deep charcoal base with warm amber blooms */
-    --bg-base: 8 9 13;
-    --bg-bloom-1: 229 139 88;
-    --bg-bloom-2: 247 186 134;
-    --bg-bloom-3: 142 103 222; /* violet */
-    --bg-bloom-strength: 0.5;
-    --bg-vignette: 6 7 10;
+    /* page gradient (dark mode): deep charcoal base with violet blooms only */
+    --bg-base: 9 9 15;
+    --bg-bloom-1: 150 95 240; /* violet (bright) */
+    --bg-bloom-2: 120 75 220; /* violet */
+    --bg-bloom-3: 150 95 240; /* violet (bright) */
+    --bg-bloom-strength: 0.68;
+    --bg-vignette: 7 7 12;
   }
 
   * {
