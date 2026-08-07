@@ -62,7 +62,7 @@ export function Hero() {
           animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
           transition={{ duration: 1 }}
         >
-          <span className="glass-text font-sf text-[14vw] font-extrabold leading-none tracking-[-0.08em] sm:text-[11vw] lg:text-[13rem]">
+          <span className="glass-text font-sf text-[12vw] font-extrabold leading-none tracking-[-0.08em] whitespace-nowrap sm:text-[9.5vw] lg:text-[11rem]">
             Web Developer
           </span>
         </motion.div>
@@ -116,7 +116,7 @@ export function Hero() {
           animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.15 }}
         >
-          <span className="glass-text font-sf text-[14vw] font-extrabold leading-none tracking-[-0.08em] sm:text-[11vw] lg:text-[13rem]">
+          <span className="glass-text font-sf text-[12vw] font-extrabold leading-none tracking-[-0.08em] whitespace-nowrap sm:text-[9.5vw] lg:text-[11rem]">
             &amp; ML Engineer
           </span>
         </motion.div>
