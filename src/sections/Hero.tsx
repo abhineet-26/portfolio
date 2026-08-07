@@ -57,7 +57,7 @@ export function Hero() {
       <div className="relative z-10 h-[92svh] w-full">
         {/* "Web Developer" — behind the head, bottom tip just above the eyes. */}
         <motion.div
-          className="pointer-events-none absolute inset-x-0 bottom-[55%] z-10 flex justify-center text-center"
+          className="pointer-events-none absolute inset-x-0 bottom-[calc(55%+15px)] z-10 flex justify-center text-center"
           initial={reduceMotion ? undefined : { opacity: 0, y: -10 }}
           animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
           transition={{ duration: 1 }}
@@ -111,7 +111,7 @@ export function Hero() {
 
         {/* "& ML Engineer" — in front of the chest, lower-front zone. */}
         <motion.div
-          className="pointer-events-none absolute inset-x-0 top-[50%] z-30 flex justify-center text-center"
+          className="pointer-events-none absolute inset-x-0 top-[calc(50%+10px)] z-30 flex justify-center text-center"
           initial={reduceMotion ? undefined : { opacity: 0, y: 10 }}
           animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.15 }}
