@@ -67,7 +67,9 @@ export function Hero() {
           </span>
         </motion.div>
 
-        {/* Centred, bottom-aligned cutout portrait (parallax-follows-cursor). */}
+        {/* Centred, bottom-aligned cutout portrait (parallax-follows-cursor).
+            The relative wrapper shrink-wraps the image so the side buttons can
+            sit exactly ~5px from its left/right edges at any screen size. */}
         <motion.div
           className="pointer-events-none absolute bottom-0 left-1/2 z-20"
           style={{
@@ -77,12 +79,34 @@ export function Hero() {
           animate={reduceMotion ? undefined : { opacity: 1 }}
           transition={{ duration: 1.2, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
         >
-          <img
-            src={`${import.meta.env.BASE_URL}${meta.avatar}`}
-            alt="Portrait of Abhineet"
-            className="h-[88svh] w-auto max-w-none object-contain drop-shadow-[0_30px_60px_rgba(0,0,0,0.45)]"
-            style={{ filter: 'drop-shadow(0 0 50px rgb(var(--glow-a) / 0.3))', transform: 'scale(1.18)', transformOrigin: 'bottom center' }}
-          />
+          <div
+            className="relative"
+            style={{ transform: 'scale(1.18)', transformOrigin: 'bottom center' }}
+          >
+            <img
+              src={`${import.meta.env.BASE_URL}${meta.avatar}`}
+              alt="Portrait of Abhineet"
+              className="h-[88svh] w-auto max-w-none object-contain drop-shadow-[0_30px_60px_rgba(0,0,0,0.45)]"
+              style={{ filter: 'drop-shadow(0 0 50px rgb(var(--glow-a) / 0.3))' }}
+            />
+            {/* Side navigation buttons: ~5px from the cutout edges. */}
+            <Link
+              to="/work"
+              className="group pointer-events-auto absolute bottom-[calc(18%-10px)] right-full mr-[5px] z-40 flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold shadow-lg transition-colors duration-300 hover:bg-white/90"
+              style={{ backgroundColor: '#ffffff', color: '#0b0e1a', transform: 'scale(0.847)' }}
+            >
+              <span aria-hidden className="transition-transform duration-300 group-hover:-translate-x-1">←</span>
+              Projects
+            </Link>
+            <Link
+              to="/about"
+              className="group pointer-events-auto absolute bottom-[calc(18%-10px)] left-full ml-[5px] z-40 flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold shadow-lg transition-colors duration-300 hover:bg-white/90"
+              style={{ backgroundColor: '#ffffff', color: '#0b0e1a', transform: 'scale(0.847)' }}
+            >
+              About
+              <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+            </Link>
+          </div>
         </motion.div>
 
         {/* "& ML Engineer" — in front of the chest, lower-front zone. */}
@@ -96,24 +120,6 @@ export function Hero() {
             &amp; ML Engineer
           </span>
         </motion.div>
-
-        {/* Side navigation buttons flanking the avatar. */}
-        <Link
-          to="/work"
-          className="group absolute bottom-[18%] left-[calc(4%+25px)] z-40 flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold shadow-lg transition-colors duration-300 hover:bg-white/90 sm:left-[calc(8%+25px)]"
-          style={{ backgroundColor: '#ffffff', color: '#0b0e1a' }}
-        >
-          <span aria-hidden className="transition-transform duration-300 group-hover:-translate-x-1">←</span>
-          Projects
-        </Link>
-        <Link
-          to="/about"
-          className="group absolute bottom-[18%] right-[calc(4%+25px)] z-40 flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold shadow-lg transition-colors duration-300 hover:bg-white/90 sm:right-[calc(8%+25px)]"
-          style={{ backgroundColor: '#ffffff', color: '#0b0e1a' }}
-        >
-          About
-          <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">→</span>
-        </Link>
       </div>
 
       {/* Hero tagline marquee — boundary between the hero and the page below. */}
