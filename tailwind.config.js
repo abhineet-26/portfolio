@@ -21,6 +21,21 @@ export default {
       fontFamily: {
         display: ['"Instrument Serif"', 'ui-serif', 'Georgia', 'serif'],
         boxy: ['"Archivo"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        // SF Pro stack: renders true SF Pro on Apple devices; falls back to
+        // Segoe UI (Windows) / Roboto (Android) elsewhere. SF Pro is a
+        // proprietary Apple system font and cannot be legally embedded as a
+        // webfont, so a system-font stack is the correct approach.
+        sf: [
+          '"SF Pro Display"',
+          '"SF Pro Text"',
+          '-apple-system',
+          'BlinkMacSystemFont',
+          '"Segoe UI"',
+          'Roboto',
+          'ui-sans-serif',
+          'system-ui',
+          'sans-serif',
+        ],
         sans: ['"Inter Tight"', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
