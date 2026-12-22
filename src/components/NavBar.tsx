@@ -84,8 +84,8 @@ export function NavBar({ theme, onToggleTheme }: NavBarProps) {
                   <NavLink
                     to={toPath(link.href)}
                     aria-current={isActive ? 'true' : undefined}
-                    className="font-sf relative block px-2 py-2 text-[1.012rem] font-medium text-white transition-colors duration-300"
-                    style={{ color: isActive ? 'rgb(var(--text-primary))' : '#ffffff' }}
+                    className="font-sf relative block px-2 py-2 text-[1.012rem] font-medium transition-colors duration-300"
+                    style={{ color: isActive ? 'rgb(var(--text-primary))' : 'rgb(var(--text-muted))' }}
                   >
                     {link.label}
                     {isActive && (

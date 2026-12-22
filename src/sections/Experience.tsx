@@ -6,12 +6,7 @@ export function Experience() {
   return (
     <section id="experience" className="section-shell" aria-labelledby="experience-heading">
       <div className="shell">
-        <SectionHeading
-          index="03"
-          eyebrow="Timeline"
-          title={experience.heading}
-          id="experience-heading"
-        />
+        <SectionHeading title={experience.heading} id="experience-heading" />
 
         <ol className="relative">
           <span
@@ -23,11 +18,9 @@ export function Experience() {
             <Reveal as="li" key={entry.role} delay={index * 0.08} className="relative sm:pl-12">
               <span
                 aria-hidden
-                className="absolute left-0 top-2 hidden h-[11px] w-[11px] rounded-full border sm:block"
+                className="absolute left-0 top-2 hidden h-[11px] w-[11px] rounded-full sm:block"
                 style={{
-                  borderColor: 'rgb(var(--glow-a) / 0.7)',
-                  backgroundColor: 'rgb(var(--surface))',
-                  boxShadow: '0 0 0 4px rgb(var(--glow-a) / 0.1)',
+                  backgroundColor: 'rgb(var(--glow-a))',
                 }}
               />
               <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
@@ -54,3 +47,5 @@ export function Experience() {
     </section>
   )
 }
+
+export default Experience

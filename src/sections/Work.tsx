@@ -7,7 +7,7 @@ export function Work() {
   return (
     <section id="work" className="section-shell" aria-labelledby="work-heading">
       <div className="shell">
-        <SectionHeading index="04" eyebrow="Selected work" title={work.heading} id="work-heading" />
+        <SectionHeading title={work.heading} id="work-heading" />
 
         <div className="grid gap-5 lg:grid-cols-2">
           {work.projects.map((project, index) => (
@@ -24,3 +24,5 @@ export function Work() {
     </section>
   )
 }
+
+export default Work

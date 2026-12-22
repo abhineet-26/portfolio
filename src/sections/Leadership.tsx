@@ -6,23 +6,12 @@ export function Leadership() {
   return (
     <section id="leadership" className="section-shell" aria-labelledby="leadership-heading">
       <div className="shell">
-        <SectionHeading
-          index="06"
-          eyebrow="Beyond the code"
-          title={leadership.heading}
-          id="leadership-heading"
-        />
+        <SectionHeading title={leadership.heading} id="leadership-heading" />
 
-        <ul className="grid gap-5 sm:grid-cols-2">
+        <ul className="grid gap-4 sm:grid-cols-2">
           {leadership.entries.map((entry, index) => (
             <Reveal as="li" key={entry.role} delay={index * 0.08}>
-              <div
-                className="card-hover h-full rounded-2xl border p-8 transition-colors duration-500 hover:border-[rgb(var(--glow-a)/0.4)]"
-                style={{
-                  borderColor: 'rgb(var(--hairline) / 0.12)',
-                  backgroundColor: 'rgb(var(--surface-raised) / 0.45)',
-                }}
-              >
+              <div className="card h-full p-8 transition-colors duration-300 hover:border-[rgb(var(--glow-a)/0.4)]" style={{ backgroundColor: 'rgb(var(--surface-raised) / 0.45)' }}>
                 <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted">
                   {entry.period}
                 </p>
@@ -38,3 +27,5 @@ export function Leadership() {
     </section>
   )
 }
+
+export default Leadership

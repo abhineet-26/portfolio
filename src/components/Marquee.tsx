@@ -31,7 +31,6 @@ export function Marquee({
             style={{ color: 'rgb(var(--text-primary))' }}
           >
             {text}
-            <span className="mx-6 text-[rgb(var(--glow-a))]">✦</span>
           </span>
         ))}
       </div>

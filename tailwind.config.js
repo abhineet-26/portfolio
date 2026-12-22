@@ -17,6 +17,8 @@ export default {
           soft: '#a5b4fc',
           warm: '#fbbf24',
         },
+        /* CSS-variable-backed — swaps color with theme, like --text-muted. */
+        muted: 'rgb(var(--text-muted))',
       },
       fontFamily: {
         // SF Pro stack — site-wide font. Renders true SF Pro on Apple devices;
@@ -86,17 +88,12 @@ export default {
         shell: '78rem',
       },
       keyframes: {
-        'fade-up': {
-          '0%': { opacity: '0', transform: 'translateY(14px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
         marquee: {
           '0%': { transform: 'translateX(0)' },
           '100%': { transform: 'translateX(-50%)' },
         },
       },
       animation: {
-        'fade-up': 'fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both',
         marquee: 'marquee 38s linear infinite',
       },
     },

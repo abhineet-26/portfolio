@@ -8,8 +8,6 @@ export function About() {
     <section id="about" className="section-shell" aria-labelledby="about-heading">
       <div className="shell">
         <SectionHeading
-          index="01"
-          eyebrow="Profile"
           title={
             <Typewriter
               steps={['Hello...', 'I am Abhineet.']}
@@ -20,8 +18,6 @@ export function About() {
         />
 
         <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Text + cards (left, wider) */}
-          {/* Text (left, matches the avatar height beside it) */}
           <div className="flex flex-col justify-center lg:col-span-7">
             {about.paragraphs.map((paragraph, index) => (
               <Reveal key={paragraph} delay={index * 0.1}>
@@ -37,11 +33,10 @@ export function About() {
             ))}
           </div>
 
-          {/* Portrait (right) */}
           <div className="lg:col-span-5">
             <Reveal delay={0.1}>
               <div
-                className="relative overflow-hidden rounded-3xl border"
+                className="relative rounded-3xl border overflow-hidden"
                 style={{ borderColor: 'rgb(var(--hairline) / 0.14)' }}
               >
                 <img

@@ -7,10 +7,11 @@ interface ProjectCardProps {
 }
 
 /**
- * Metric first, screenshot next, stack, then description — the order a recruiter
- * scans. Hover tracks the pointer for a soft warm spotlight and a 3D tilt.
+ * Project card — metric first, screenshot next, then stack and description.
+ * Hover tracks the pointer for a soft warm spotlight and a 3D tilt.
+ * No animation float, no numbered badge, no icon decoration.
  */
-export function ProjectCard({ project, index }: ProjectCardProps) {
+export function ProjectCard({ project }: ProjectCardProps) {
   const cardRef = useRef<HTMLElement>(null)
   const [spot, setSpot] = useState({ x: 50, y: 50, active: false })
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 })
@@ -21,10 +22,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
     const x = ((event.clientX - rect.left) / rect.width) * 100
     const y = ((event.clientY - rect.top) / rect.height) * 100
     setSpot({ x, y, active: true })
-    setTilt({
-      ry: (x - 50) / 9,
-      rx: -(y - 50) / 9,
-    })
+    setTilt({ ry: (x - 50) / 9, rx: -(y - 50) / 9 })
   }
 
   const onPointerLeave = () => {
@@ -38,7 +36,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
       onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
       aria-labelledby={`${project.id}-title`}
-      className="card-hover group relative isolate overflow-hidden rounded-2xl border p-7 transition-[transform,border-color] duration-500 focus-within:border-[rgb(var(--glow-a)/0.5)] hover:border-[rgb(var(--glow-a)/0.42)] sm:p-9"
+      className="group relative isolate overflow-hidden rounded-xl border p-7 transition-[transform,border-color] duration-500 sm:p-9"
       style={{
         borderColor: 'rgb(var(--hairline) / 0.12)',
         backgroundColor: 'rgb(var(--surface-raised) / 0.55)',
@@ -58,8 +56,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
 
       <div className="flex items-start justify-between gap-6">
         <div>
-          <span className="font-mono text-xs text-muted">{String(index + 1).padStart(2, '0')}</span>
-          <h3 id={`${project.id}-title`} className="display-heading mt-2 text-3xl sm:text-4xl">
+          <h3 id={`${project.id}-title`} className="display-heading text-3xl sm:text-4xl">
             {project.name}
           </h3>
           <p className="mt-1 text-sm text-muted">{project.tagline}</p>
