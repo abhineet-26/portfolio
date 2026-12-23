@@ -1,58 +1,33 @@
 import { about } from '../content/site'
-import { Reveal } from '../components/Reveal'
 import { SectionHeading } from '../components/SectionHeading'
-import { Typewriter } from '../components/Typewriter'
 
 export function About() {
   return (
     <section id="about" className="section-shell" aria-labelledby="about-heading">
       <div className="shell">
-        <SectionHeading
-          title={
-            <Typewriter
-              steps={['Hello...', 'I am Abhineet.']}
-              className="font-boxy"
-            />
-          }
-          id="about-heading"
-        />
-
-        <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="flex flex-col justify-center lg:col-span-7">
+        <SectionHeading title="I am Abhineet." id="about-heading" />
+        <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
+          <div className="space-y-5 lg:col-span-7">
             {about.paragraphs.map((paragraph, index) => (
-              <Reveal key={paragraph} delay={index * 0.1}>
-                <p
-                  className={`text-xl leading-[1.45] sm:text-2xl lg:text-[1.5rem] ${index > 0 ? 'mt-5' : ''}`}
-                  style={{
-                    color: index === 0 ? 'rgb(var(--text-primary))' : 'rgb(var(--text-muted))',
-                  }}
-                >
-                  {paragraph}
-                </p>
-              </Reveal>
+              <p key={paragraph} className={`leading-relaxed ${index === 0 ? 'text-xl sm:text-2xl' : 'text-base text-muted sm:text-lg'}`}>
+                {paragraph}
+              </p>
             ))}
+            <dl className="editorial-grid mt-8">
+              {about.highlights.map((highlight) => (
+                <div key={highlight.label} className="editorial-cell">
+                  <dt className="text-sm text-muted">{highlight.label}</dt>
+                  <dd className="mt-1 text-2xl font-bold">{highlight.value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
-
-          <div className="lg:col-span-5">
-            <Reveal delay={0.1}>
-              <div
-                className="relative rounded-3xl border overflow-hidden"
-                style={{ borderColor: 'rgb(var(--hairline) / 0.14)' }}
-              >
-                <img
-                  src={`${import.meta.env.BASE_URL}avatar.png`}
-                  alt={about.avatarAlt}
-                  className="aspect-[4/5] w-full object-cover"
-                  loading="lazy"
-                />
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute inset-0"
-                  style={{ background: 'linear-gradient(to top, rgb(var(--surface) / 0.45), transparent 55%)' }}
-                />
-              </div>
-            </Reveal>
-          </div>
+          <img
+            src={`${import.meta.env.BASE_URL}avatar.png`}
+            alt={about.avatarAlt}
+            className="aspect-[4/5] w-full object-cover lg:col-span-5"
+            loading="lazy"
+          />
         </div>
       </div>
     </section>

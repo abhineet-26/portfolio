@@ -82,28 +82,20 @@ const SILK_FRAG = /* glsl */ `
     float d = distance(uv, mp);
     float light = smoothstep(0.6, 0.0, d) * 0.7;
 
-    // Brighter, clearly animated warm filaments.
     float veins = smoothstep(0.20, 0.85, f + light * 0.8 + uScroll * 0.12);
-    // moving foam layer adds visible shimmer
     float foam = 0.5 + 0.5 * sin(f * 9.0 - uTime * 1.2);
     veins = mix(veins, veins * (0.6 + 0.7 * foam), 0.5);
 
-    // A clearly visible warm silk: warm-dark base + strong gold veins + glow.
-    vec3 col = mix(uInk, uWarm, veins * 1.5);
-    col = mix(col, uWarmB, smoothstep(0.45, 1.0, f) * 0.8 + light * 0.6);
-    // strong global warm floor so the whole hero glows warm, never black
-    col += uWarm * (0.32 + 0.12 * foam);
-    col = mix(col, col + uWarm * 0.25, 1.0 - vig);
-
-    // Vignette (gentle so edges keep warmth).
-    col *= mix(0.78, 1.0, vig);
-    col += uWarm * uScroll * 0.05;
+    // Warm neutral and amber palette used by the light-only portfolio.
+    vec3 col = mix(uInk, uWarm, clamp(veins * 0.52, 0.0, 1.0));
+    col = mix(col, uWarmB, smoothstep(0.55, 1.0, f) * 0.18);
+    col *= mix(0.85, 1.0, vig);
 
     gl_FragColor = vec4(col, 1.0);
   }
 `
 
-function SilkBackdrop({ theme, reducedMotion }: { theme: 'dark' | 'light'; reducedMotion: boolean }) {
+function SilkBackdrop({ reducedMotion }: { reducedMotion: boolean }) {
   const matRef = useRef<THREE.ShaderMaterial>(null)
   const ptr = useRef(new THREE.Vector2(0, 0))
 
@@ -112,19 +104,12 @@ function SilkBackdrop({ theme, reducedMotion }: { theme: 'dark' | 'light'; reduc
       uTime: { value: 0 },
       uPointer: { value: new THREE.Vector2(0, 0) },
       uScroll: { value: 0 },
-      uInk: { value: new THREE.Color('#0b1020') },
-      uWarm: { value: new THREE.Color('#6d5cf0') },
-      uWarmB: { value: new THREE.Color('#a99bff') },
+      uInk: { value: new THREE.Color('#f5efe7') },
+      uWarm: { value: new THREE.Color('#e58b58') },
+      uWarmB: { value: new THREE.Color('#f4af7a') },
     }),
     [],
   )
-
-  // Warm-dark base tuned per theme (set on change, NOT every frame).
-  useEffect(() => {
-    if (matRef.current) {
-      matRef.current.uniforms.uInk.value.set(theme === 'dark' ? '#0b1020' : '#161a2e')
-    }
-  }, [theme])
 
   useFrame((_, delta) => {
     const m = matRef.current
@@ -152,21 +137,20 @@ function SilkBackdrop({ theme, reducedMotion }: { theme: 'dark' | 'light'; reduc
   )
 }
 
-function Scene({ theme, reducedMotion }: { theme: 'dark' | 'light'; reducedMotion: boolean }) {
+function Scene({ reducedMotion }: { reducedMotion: boolean }) {
   useWindowPointer()
   return (
     <>
-      <SilkBackdrop theme={theme} reducedMotion={reducedMotion} />
+      <SilkBackdrop reducedMotion={reducedMotion} />
     </>
   )
 }
 
 export interface HeroSceneProps {
-  theme: 'dark' | 'light'
   reducedMotion: boolean
 }
 
-export function HeroScene({ theme, reducedMotion }: HeroSceneProps) {
+export function HeroScene({ reducedMotion }: HeroSceneProps) {
   return (
     <Canvas
       className="!absolute inset-0"
@@ -175,7 +159,7 @@ export function HeroScene({ theme, reducedMotion }: HeroSceneProps) {
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
       style={{ position: 'absolute', inset: 0 }}
     >
-      <Scene theme={theme} reducedMotion={reducedMotion} />
+      <Scene reducedMotion={reducedMotion} />
     </Canvas>
   )
 }

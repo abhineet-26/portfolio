@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,8 +13,7 @@
       content="Portfolio of Abhineet, a software engineer and researcher building high-performance systems and AI/ML applications. Explore projects, skills, and experience."
     />
     <meta name="author" content="Abhineet" />
-    <meta name="theme-color" content="#07080b" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#fafaf9" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Abhineet" />
@@ -41,24 +40,6 @@
     <meta name="twitter:image" content="%VITE_SITE_URL%/og-image.png" />
 
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <script>
-      // Applied before paint so the dark-first theme never flashes.
-      ;(function () {
-        try {
-          var stored = localStorage.getItem('abhineet-portfolio-theme')
-          var theme =
-            stored === 'light' || stored === 'dark'
-              ? stored
-              : window.matchMedia('(prefers-color-scheme: light)').matches
-                ? 'light'
-                : 'dark'
-          document.documentElement.classList.toggle('dark', theme === 'dark')
-          document.documentElement.style.colorScheme = theme
-        } catch (error) {
-          document.documentElement.classList.add('dark')
-        }
-      })()
-    </script>
 
     <script type="application/ld+json">
       {

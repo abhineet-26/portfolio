@@ -1,102 +1,30 @@
-import { useRef, useState } from 'react'
 import type { Project } from '../content/site'
 
-interface ProjectCardProps {
-  project: Project
-  index: number
-}
-
-/**
- * Project card — metric first, screenshot next, then stack and description.
- * Hover tracks the pointer for a soft warm spotlight and a 3D tilt.
- * No animation float, no numbered badge, no icon decoration.
- */
-export function ProjectCard({ project }: ProjectCardProps) {
-  const cardRef = useRef<HTMLElement>(null)
-  const [spot, setSpot] = useState({ x: 50, y: 50, active: false })
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0 })
-
-  const onPointerMove = (event: React.PointerEvent<HTMLElement>) => {
-    const rect = cardRef.current?.getBoundingClientRect()
-    if (!rect) return
-    const x = ((event.clientX - rect.left) / rect.width) * 100
-    const y = ((event.clientY - rect.top) / rect.height) * 100
-    setSpot({ x, y, active: true })
-    setTilt({ ry: (x - 50) / 9, rx: -(y - 50) / 9 })
-  }
-
-  const onPointerLeave = () => {
-    setSpot((s) => ({ ...s, active: false }))
-    setTilt({ rx: 0, ry: 0 })
-  }
-
+export function ProjectCard({ project }: { project: Project }) {
   return (
-    <article
-      ref={cardRef}
-      onPointerMove={onPointerMove}
-      onPointerLeave={onPointerLeave}
-      aria-labelledby={`${project.id}-title`}
-      className="group relative isolate overflow-hidden rounded-xl border p-7 transition-[transform,border-color] duration-500 sm:p-9"
-      style={{
-        borderColor: 'rgb(var(--hairline) / 0.12)',
-        backgroundColor: 'rgb(var(--surface-raised) / 0.55)',
-        transform: `perspective(900px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
-        transitionProperty: 'transform, border-color',
-        willChange: 'transform',
-      }}
-    >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 transition-opacity duration-500"
-        style={{
-          opacity: spot.active ? 1 : 0,
-          background: `radial-gradient(420px circle at ${spot.x}% ${spot.y}%, rgb(var(--glow-a) / 0.16), transparent 62%)`,
-        }}
-      />
-
-      <div className="flex items-start justify-between gap-6">
-        <div>
-          <h3 id={`${project.id}-title`} className="display-heading text-3xl sm:text-4xl">
-            {project.name}
-          </h3>
-          <p className="mt-1 text-sm text-muted">{project.tagline}</p>
-        </div>
-
-        <div className="shrink-0 text-right">
-          <p className="font-display text-4xl leading-none text-gradient sm:text-5xl">{project.metric.value}</p>
-          <p className="mt-2 max-w-[10rem] font-mono text-[0.68rem] uppercase leading-relaxed tracking-[0.14em] text-muted">
-            {project.metric.label}
-          </p>
-        </div>
-      </div>
-
-      <div className="mt-7 overflow-hidden rounded-xl border" style={{ borderColor: 'rgb(var(--hairline) / 0.14)' }}>
+    <article className="project-feature" aria-labelledby={`${project.id}-title`}>
+      <div className="project-image">
         <img
           src={`${import.meta.env.BASE_URL}${project.image}`}
           alt={project.imageAlt}
           loading="lazy"
-          className="aspect-[16/8] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
         />
       </div>
-
-      <ul aria-label={`${project.name} tech stack`} className="mt-7 flex flex-wrap gap-2">
-        {project.stack.map((tech) => (
-          <li key={tech} className="chip">
-            {tech}
-          </li>
-        ))}
-      </ul>
-
-      <p className="mt-7 text-base leading-relaxed" style={{ color: 'rgb(var(--text-primary))' }}>
-        {project.description}
-      </p>
-
-      <p className="mt-3 text-sm leading-relaxed text-muted">
-        <span className="font-medium" style={{ color: 'rgb(var(--text-primary))' }}>
-          Impact:{' '}
-        </span>
-        {project.impact}
-      </p>
+      <div className="project-details">
+        <div className="flex items-baseline justify-between gap-4">
+          <h3 id={`${project.id}-title`} className="text-2xl font-bold tracking-tight">{project.name}</h3>
+          <p className="shrink-0 text-sm font-semibold" style={{ color: 'rgb(var(--accent-text))' }}>
+            {project.metric.value}
+          </p>
+        </div>
+        <p className="mt-1 text-sm text-muted">{project.tagline}</p>
+        <p className="mt-5 text-base leading-relaxed">{project.description}</p>
+        <p className="mt-3 text-sm leading-relaxed text-muted">{project.impact}</p>
+        <p className="mt-4 text-xs text-muted">{project.metric.label}</p>
+        <ul aria-label={`${project.name} technologies`} className="inline-list mt-4 text-sm text-muted">
+          {project.stack.map((tech) => <li key={tech}>{tech}</li>)}
+        </ul>
+      </div>
     </article>
   )
 }

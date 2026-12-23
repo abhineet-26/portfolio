@@ -1,9 +1,6 @@
 import { useEffect, useState } from 'react'
 
-/**
- * Tracks which section id is currently dominant in the viewport so the nav can
- * reflect scroll position without a scroll listener.
- */
+/** Track the last section whose start has passed the navigation reading line. */
 export function useActiveSection(ids: string[]) {
   const [activeId, setActiveId] = useState<string | null>(null)
 
@@ -11,31 +8,39 @@ export function useActiveSection(ids: string[]) {
     const elements = ids
       .map((id) => document.getElementById(id))
       .filter((element): element is HTMLElement => element !== null)
+    let frame = 0
 
-    if (elements.length === 0) return
+    const update = () => {
+      const readingLine = window.innerHeight * 0.35
+      const ordered = [...elements].sort(
+        (a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top,
+      )
+      let current: string | null = null
+      for (const element of ordered) {
+        if (element.getBoundingClientRect().top <= readingLine) current = element.id
+      }
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+        current = ordered.at(-1)?.id ?? current
+      }
+      setActiveId(current)
+    }
 
-    const visibility = new Map<string, number>()
+    const schedule = () => {
+      if (frame) return
+      frame = requestAnimationFrame(() => {
+        frame = 0
+        update()
+      })
+    }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          visibility.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0)
-        }
-        let best: string | null = null
-        let bestRatio = 0
-        for (const [id, ratio] of visibility) {
-          if (ratio > bestRatio) {
-            best = id
-            bestRatio = ratio
-          }
-        }
-        setActiveId(best)
-      },
-      { threshold: [0, 0.2, 0.45, 0.7, 1], rootMargin: '-15% 0px -35% 0px' },
-    )
-
-    elements.forEach((element) => observer.observe(element))
-    return () => observer.disconnect()
+    update()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    return () => {
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+      cancelAnimationFrame(frame)
+    }
   }, [ids])
 
   return activeId

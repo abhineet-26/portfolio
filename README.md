@@ -1,6 +1,6 @@
 # Abhineet — Portfolio
 
-A cinematic, multi-page portfolio built with React, TypeScript, Vite, Tailwind CSS, Framer Motion and React Three Fiber.
+A single-scroll portfolio built with React, TypeScript, Vite, Tailwind CSS, Framer Motion and React Three Fiber.
 
 ## Run locally
 
@@ -13,12 +13,9 @@ npm run dev
 
 Run `npm run typecheck`, `npm run lint` and `npm run build` to check the project.
 
-## Pages
+## Sections
 
-- `/` presents the layered portrait hero.
-- `/work` contains projects and community leadership.
-- `/about` contains the biography and experience.
-- `/skills`, `/certifications` and `/contact` contain their respective sections.
+The page contains the portrait hero, about, experience, skills, work, leadership, certifications and contact sections. Navigation links use section anchors such as `#work` and `#contact`.
 
 ## Content and deployment
 
