@@ -52,7 +52,8 @@ export interface LeadershipEntry {
 export interface Certification {
   title: string
   issuer: string
-  note?: string
+  image: string | null
+  verificationUrl: string | null
 }
 
 export interface ContactLink {
@@ -197,12 +198,10 @@ export const leadership = {
 export const certifications = {
   heading: 'Certifications & Recognition',
   items: [
-    { title: 'Software Programmer — Python', issuer: 'Nasscom FutureSkills Prime' },
-    { title: 'Certificate of Excellence — Foundations Round (MCQ)', issuer: 'CodeClash: The August Arena' },
-    { title: 'Gen AI Academy Course Completion', issuer: 'Generative AI Academy' },
-    { title: 'Google Solution Challenge', issuer: 'Google Developers' },
-    { title: 'Certificate of Merit of Young Turks 2025', issuer: 'Young Turks' },
-    { title: 'Google Cloud Legend (Tier achiever, rank 36 / 4,930+)', issuer: 'Google Cloud' },
+    { title: 'Google Cloud Legend (Tier achiever, rank 36 / 4,930+)', issuer: 'Google Cloud', image: null, verificationUrl: null },
+    { title: 'Google Solution Challenge', issuer: 'Google Developers', image: null, verificationUrl: null },
+    { title: 'Gen AI Academy Course Completion', issuer: 'Generative AI Academy', image: null, verificationUrl: null },
+    { title: 'Software Programmer — Python', issuer: 'Nasscom FutureSkills Prime', image: null, verificationUrl: null },
   ] satisfies Certification[],
 } as const
 
