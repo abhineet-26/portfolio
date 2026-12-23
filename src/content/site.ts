@@ -76,27 +76,11 @@ export const nav: NavLink[] = [
 
 export const hero = {
   eyebrow: 'Software Engineer & Researcher',
-  heading: 'Demystifying AI by wrapping it in deterministic code.',
-  headingLines: [
-    'Demystifying AI by',
-    'wrapping it in',
-    'deterministic code.',
-  ],
-  // Hero tagline shown in the marquee band beneath the hero headline.
   tagline: 'Demystifying AI by wrapping it in deterministic code.',
-  subheading:
-    'I build high-performance, fallback-safe web systems — where generative models meet rock-solid architecture. Software Engineering Intern @ Infosys. Google Cloud Legend.',
-  credibility: [
-    { value: 'Google Cloud Legend', label: 'Tier achiever' },
-    { value: 'Top 1%', label: 'national DSA rank' },
-    { value: '500+', label: 'peers mentored' },
-  ],
-  primaryCta: { label: 'View My Projects', href: '#work' },
-  secondaryCta: { label: 'Get In Touch', href: '#contact' },
 } as const
 
 export const about = {
-  heading: 'About Me',
+  heading: 'I am Abhineet.',
   paragraphs: [
     "I'm a performance-oriented software engineer and researcher fascinated by emerging technologies and the evolution of Artificial Intelligence (AI) and Machine Learning (ML). I believe the best AI is the kind that degrades gracefully — deterministic code wrapped around a model, with fallbacks you can actually trust.",
     'With a Computer Science and Engineering background from C. V. Raman Global University (CGPA 8.31), I rank in the top 1% nationally on Data Structures and Algorithms, and I have managed data for 1,300+ records while optimizing system latencies by 40%.',

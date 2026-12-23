@@ -5,7 +5,7 @@ export function About() {
   return (
     <section id="about" className="section-shell" aria-labelledby="about-heading">
       <div className="shell">
-        <SectionHeading title="I am Abhineet." id="about-heading" />
+        <SectionHeading title={about.heading} id="about-heading" />
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="space-y-5 lg:col-span-7">
             {about.paragraphs.map((paragraph, index) => (

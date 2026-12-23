@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 /* ---------------------------------------------------------------------------
-   Design tokens — one warm accent family for both modes.
+   Design tokens for the light portfolio.
    glow-a: UI accent (buttons, focus, borders, chips)
    accent-text: contrast-safe text accent (glow-a at 2.47:1 on light = UI only)
    bg-base / bg-bloom-*: backdrop atmosphere
@@ -89,25 +89,6 @@
     @apply relative scroll-mt-24 py-28 sm:py-36;
   }
 
-  .surface-raised {
-    background-color: rgb(var(--surface-raised) / 0.72);
-  }
-
-  /* Simple card — rounded border, no hover animation. */
-  .card {
-    @apply rounded-xl border transition-all duration-300;
-    border-color: rgb(var(--hairline) / 0.12);
-  }
-  .card:hover {
-    border-color: rgb(var(--glow-a) / 0.4);
-    box-shadow: 0 8px 24px -10px rgb(var(--glow-a) / 0.3);
-    transform: translateY(-2px);
-  }
-
-  .display-heading {
-    @apply font-display font-normal tracking-tightest;
-  }
-
   /* Plain text button — no arrow, no gap filler. */
   .btn-primary {
     @apply inline-flex items-center justify-center rounded-full px-7 py-3.5 text-sm font-medium transition-all duration-300;
@@ -123,36 +104,8 @@
     transform: translateY(0);
   }
 
-  /* Eyebrow — small, spaced, all-caps label above a heading. */
-  .eyebrow {
-    @apply block font-sf text-xs uppercase tracking-[0.12em];
-    color: rgb(var(--glow-a));
-    font-weight: 500;
-  }
-
-  /* Skill / tag chip — no icon, just text. */
-  .chip {
-    @apply inline-block rounded-full border px-4 py-2 text-sm;
-    border-color: rgb(var(--hairline) / 0.2);
-    color: rgb(var(--text-muted));
-    background-color: rgb(var(--surface-raised) / 0.5);
-    transition: border-color 0.2s ease, color 0.2s ease;
-  }
-  .chip:hover {
-    border-color: rgb(var(--glow-a) / 0.5);
-    color: rgb(var(--text-primary));
-  }
-
-  /* Hairline divider — 1px semi-transparent line. */
-  .hairline {
-    display: block;
-    height: 1px;
-    background-color: rgb(var(--hairline) / 0.12);
-    flex-shrink: 0;
-  }
-
   /* ---------------------------------------------------------------
-     Page gradient — warm amber/orange blooms, CSS only, theme-aware.
+     Page gradient with warm amber and orange blooms.
      --------------------------------------------------------------- */
   .page-gradient {
     position: absolute;
@@ -256,11 +209,7 @@
   .page-gradient-bloom-c { animation-delay: 0s, 3.1s; }
   .page-gradient-bloom-d { animation-delay: 0s, 4.5s; }
 
-  /* Marquee keyframe (used by Marquee component). */
-  @keyframes marquee {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-  }
+
 }
 /* Editorial hero */
 .hero-section {
