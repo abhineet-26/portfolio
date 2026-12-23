@@ -51,3 +51,11 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Check published page
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          curl --fail --silent --show-error --location \
+            --retry 20 --retry-all-errors --retry-delay 5 \
+            "$PAGE_URL" --output /dev/null
