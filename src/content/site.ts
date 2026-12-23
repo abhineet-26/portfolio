@@ -18,6 +18,7 @@ export interface ExperienceEntry {
   role: string
   organization: string
   period: string
+  logo: string
   bullets: string[]
 }
 
@@ -25,6 +26,7 @@ export interface Project {
   id: string
   name: string
   tagline: string
+  summary: string
   description: string
   stack: string[]
   impact: string
@@ -34,12 +36,17 @@ export interface Project {
   }
   image: string
   imageAlt: string
+  links: {
+    demo: string | null
+    repository: string | null
+  }
 }
 
 export interface LeadershipEntry {
   role: string
   organization: string
   period?: string
+  logo: string
 }
 
 export interface Certification {
@@ -79,16 +86,10 @@ export const hero = {
 } as const
 
 export const about = {
-  heading: 'I am Abhineet.',
-  paragraphs: [
-    "I'm a performance-oriented software engineer and researcher fascinated by emerging technologies and the evolution of Artificial Intelligence (AI) and Machine Learning (ML). I believe the best AI is the kind that degrades gracefully — deterministic code wrapped around a model, with fallbacks you can actually trust.",
-    'With a Computer Science and Engineering background from C. V. Raman Global University (CGPA 8.31), I rank in the top 1% nationally on Data Structures and Algorithms, and I have managed data for 1,300+ records while optimizing system latencies by 40%.',
-    'Beyond building, I help grow a developer community on campus as a Core Member of the Coding Club CGU and a Google Gemini Student Ambassador — mentoring peers in full-stack patterns, WebSockets, and cloud deployments.',
-  ],
-  highlights: [
-    { value: '8.31', label: 'CGPA · C. V. Raman Global University' },
-    { value: 'Top 1%', label: 'Nationally on DSA assessments' },
-  ],
+  heading: 'About',
+  subtitle: 'I am Abhineet.',
+  summary: "I'm a performance-oriented software engineer and researcher interested in AI and machine learning. I build reliable systems that combine models with deterministic code and dependable fallbacks.",
+  academicStat: { value: '8.31', label: 'CGPA · C. V. Raman Global University' },
   avatarAlt: 'Portrait of Abhineet',
 } as const
 
@@ -125,6 +126,7 @@ export const experience = {
       role: 'Software Engineering Intern',
       organization: 'Infosys Springboard',
       period: 'June 2026 – Present',
+      logo: 'logos/springboard.avif',
       bullets: [
         'Selected for the competitive Infosys Springboard Virtual Internship 7.0 (Batch 1) following proctored technical evaluations, backend evaluations, and live verification.',
         'Cleared core competency pipelines across Database Management Systems (DBMS), NoSQL architectures, and Agile Scrum methodologies.',
@@ -140,6 +142,8 @@ export const work = {
       id: 'emergix',
       name: 'Emergix',
       tagline: 'Real-Time Critical Care Platform',
+      summary: 'A real-time hospital bed tracking platform for faster emergency resource allocation.',
+      links: { demo: null, repository: null },
       description:
         'A low-latency, city-wide hospital bed tracking network. Scaled real-time critical care infrastructure with Flask-SocketIO thread pools for sub-second bed updates, secure admin dashboards, and geospatial ranking.',
       stack: ['Python 3.11', 'Flask 3.x', 'Flask-SocketIO', 'Docker Compose', 'Nginx', 'PostgreSQL'],
@@ -153,6 +157,8 @@ export const work = {
       id: 'ecopulse',
       name: 'EcoPulse',
       tagline: 'Privacy-First Carbon Tracker',
+      summary: 'An offline-first carbon tracker that delivers personalized daily feedback.',
+      links: { demo: 'https://abhineet-26.github.io/EcoPulse/', repository: 'https://github.com/abhineet-26/EcoPulse' },
       description:
         'An offline-first carbon footprint optimizer for the Google PromptWars challenge. Pairs a deterministic rule-based decision tree with Gemini 2.0 Flash for tailored, localized daily feedback.',
       stack: ['React', 'Vite', 'TypeScript', 'Tailwind CSS', 'Recharts', 'Gemini 2.0 Flash API'],
@@ -166,6 +172,8 @@ export const work = {
       id: 'urbanmind-ai',
       name: 'UrbanMind AI',
       tagline: 'Civic Intelligence System',
+      summary: 'An AI-powered civic reporting platform that maps hazards for municipal teams.',
+      links: { demo: 'https://urban-mind-ai-bay.vercel.app', repository: 'https://github.com/abhineet-26/UrbanMind-AI' },
       description:
         'An MLH hackathon civic hazard platform. Layers Gemini 1.5 Flash over FastAPI to extract structured hazard data from user-uploaded images in under a second, then plots incidents on a coordinated admin map.',
       stack: ['React.js', 'FastAPI', 'Google Gemini 1.5 Flash', 'Leaflet.js', 'Pydantic', 'Zustand'],
@@ -181,8 +189,8 @@ export const work = {
 export const leadership = {
   heading: 'Leadership & Community',
   entries: [
-    { role: 'Core Member', organization: 'Coding Club CGU', period: 'April 2025 – Present' },
-    { role: 'Gemini Student Ambassador', organization: 'Google Gemini Student Ambassador Program', period: 'June 2026 – Present' },
+    { role: 'Core Member', organization: 'Coding Club CGU', period: 'April 2025 – Present', logo: 'logos/coding-club.webp' },
+    { role: 'Gemini Student Ambassador', organization: 'Google Gemini Student Ambassador Program', period: 'June 2026 – Present', logo: 'logos/google-student-ambassador.webp' },
   ] satisfies LeadershipEntry[],
 } as const
 
@@ -221,21 +229,9 @@ export const contact = {
       external: true,
     },
     {
-      label: 'X',
-      value: 'x.com/abhineet_26',
-      href: 'https://x.com/abhineet_26',
-      external: true,
-    },
-    {
       label: 'Medium',
       value: 'medium.com/@abhi040307',
       href: 'https://medium.com/@abhi040307',
-      external: true,
-    },
-    {
-      label: 'Instagram',
-      value: 'instagram.com/abhi.iiiv',
-      href: 'https://instagram.com/abhi.iiiv',
       external: true,
     },
   ] satisfies ContactLink[],

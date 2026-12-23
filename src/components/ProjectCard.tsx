@@ -1,4 +1,13 @@
 import type { Project } from '../content/site'
+import { Badge } from './Badge'
+
+function ProjectLink({ href, label }: { href: string | null; label: string }) {
+  return href ? (
+    <a className="project-badge-link" href={href} target="_blank" rel="noopener noreferrer"><Badge label={label} /></a>
+  ) : (
+    <span aria-disabled="true" title="Link coming soon"><Badge label={label} soon /></span>
+  )
+}
 
 export function ProjectCard({ project }: { project: Project }) {
   return (
@@ -11,19 +20,30 @@ export function ProjectCard({ project }: { project: Project }) {
         />
       </div>
       <div className="project-details">
-        <div className="flex items-baseline justify-between gap-4">
-          <h3 id={`${project.id}-title`} className="text-2xl font-bold tracking-tight">{project.name}</h3>
-          <p className="shrink-0 text-sm font-semibold" style={{ color: 'rgb(var(--accent-text))' }}>
-            {project.metric.value}
-          </p>
-        </div>
+        <h3 id={`${project.id}-title`} className="text-2xl font-bold tracking-tight">{project.name}</h3>
         <p className="mt-1 text-sm text-muted">{project.tagline}</p>
-        <p className="mt-5 text-base leading-relaxed">{project.description}</p>
-        <p className="mt-3 text-sm leading-relaxed text-muted">{project.impact}</p>
-        <p className="mt-4 text-xs text-muted">{project.metric.label}</p>
-        <ul aria-label={`${project.name} technologies`} className="inline-list mt-4 text-sm text-muted">
-          {project.stack.map((tech) => <li key={tech}>{tech}</li>)}
-        </ul>
+        <p className="project-summary">{project.summary}</p>
+        <details className="project-disclosure">
+          <summary>
+            <span className="view-more-label">View more</span>
+            <span className="view-less-label">View less</span>
+            <svg className="view-more-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <path d="M12 4v15m-6-6 6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </summary>
+          <div className="project-expanded">
+            <p>{project.description}</p>
+            <p className="text-muted">{project.impact}</p>
+            <p className="project-metric">{project.metric.value} {project.metric.label}</p>
+            <ul aria-label={`${project.name} technologies`} className="inline-list text-muted">
+              {project.stack.map((tech) => <li key={tech}>{tech}</li>)}
+            </ul>
+          </div>
+        </details>
+        <div className="project-links" aria-label={`${project.name} links`}>
+          <ProjectLink href={project.links.demo} label="Live demo" />
+          <ProjectLink href={project.links.repository} label="GitHub" />
+        </div>
       </div>
     </article>
   )

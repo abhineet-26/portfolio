@@ -8,15 +8,21 @@ export function Experience() {
         <SectionHeading title={experience.heading} id="experience-heading" />
         <ol className="experience-list">
           {experience.entries.map((entry) => (
-            <li key={entry.role} className="experience-row">
+            <li key={entry.role} className="leadership-row experience-entry">
               <div>
-                <h3 className="text-xl font-bold tracking-tight sm:text-2xl">{entry.role}</h3>
+                <h3 className="font-bold tracking-tight">{entry.role}</h3>
                 <p className="mt-1 text-muted">{entry.organization}</p>
                 <p className="mt-2 text-sm text-muted">{entry.period}</p>
+                <ul className="experience-description">
+                  {entry.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
+                </ul>
               </div>
-              <ul className="space-y-3 text-base leading-relaxed text-muted">
-                {entry.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
-              </ul>
+              <img
+                src={`${import.meta.env.BASE_URL}${entry.logo}`}
+                alt={`${entry.organization} logo`}
+                className="leadership-logo"
+                loading="lazy"
+              />
             </li>
           ))}
         </ol>

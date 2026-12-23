@@ -6,20 +6,15 @@ export function About() {
     <section id="about" className="section-shell" aria-labelledby="about-heading">
       <div className="shell">
         <SectionHeading title={about.heading} id="about-heading" />
-        <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
-          <div className="space-y-5 lg:col-span-7">
-            {about.paragraphs.map((paragraph, index) => (
-              <p key={paragraph} className={`leading-relaxed ${index === 0 ? 'about-intro' : 'text-base text-muted sm:text-lg'}`}>
-                {paragraph}
-              </p>
-            ))}
-            <dl className="editorial-grid mt-8">
-              {about.highlights.map((highlight) => (
-                <div key={highlight.label} className="editorial-cell">
-                  <dt className="text-sm text-muted">{highlight.label}</dt>
-                  <dd className="mt-1 text-2xl font-bold">{highlight.value}</dd>
-                </div>
-              ))}
+        <div className="about-layout grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
+          <div className="about-copy space-y-5 lg:col-span-7">
+            <h3>{about.subtitle}</h3>
+            <p className="about-intro leading-relaxed">{about.summary}</p>
+            <dl className="about-stat">
+              <div>
+                <dt>{about.academicStat.label}</dt>
+                <dd>{about.academicStat.value}</dd>
+              </div>
             </dl>
           </div>
           <img
