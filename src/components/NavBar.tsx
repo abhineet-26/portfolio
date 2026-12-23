@@ -35,7 +35,7 @@ export function NavBar() {
         borderBottom: `1px solid ${scrolled ? 'rgb(var(--hairline) / 0.1)' : 'transparent'}`,
       }}
     >
-      <nav aria-label="Primary" className="flex h-16 w-full items-center justify-between gap-4 px-5 sm:h-20 sm:px-8">
+      <nav aria-label="Primary" className="site-nav flex h-[4.4rem] w-full items-center justify-between gap-4 sm:h-[5.5rem]">
         {/* Brand — far left (screen edge) */}
         <a
           href="#top"
@@ -43,18 +43,7 @@ export function NavBar() {
           className="group flex items-center gap-2.5 font-sf transition-opacity hover:opacity-70"
           aria-label={`${meta.brand} — back to top`}
         >
-          <span
-            aria-hidden
-            className="grid h-9 w-9 place-items-center rounded-xl border font-sf text-sm font-semibold transition-colors duration-500"
-            style={{
-              borderColor: 'rgb(var(--glow-a) / 0.5)',
-              color: 'rgb(var(--glow-a))',
-              background: 'rgb(var(--glow-a) / 0.08)',
-            }}
-          >
-            {meta.shortName[0]}
-          </span>
-          <span className="font-sf text-xl font-semibold tracking-tightest">
+          <span className="font-sf text-[1.5125rem] font-semibold tracking-tightest">
             {meta.brand}
             <span className="text-[rgb(var(--glow-a))]">.</span>
           </span>
@@ -62,7 +51,7 @@ export function NavBar() {
 
         {/* Push the nav links to the right, with a gap before the toggle. */}
         <div className="ml-auto flex items-center gap-8">
-          <ul className="hidden items-center gap-10 md:flex">
+          <ul className="hidden items-center gap-6 md:flex lg:gap-10">
             {nav.map((link) => {
               const isActive = activeId === link.href.slice(1)
               return (
@@ -70,7 +59,7 @@ export function NavBar() {
                   <a
                     href={link.href}
                     aria-current={isActive ? 'true' : undefined}
-                    className="font-sf relative block px-2 py-2 text-[1.012rem] font-medium transition-colors duration-300"
+                    className="font-sf relative block px-2 py-2 text-[1.232rem] font-medium transition-colors duration-300"
                     style={{ color: isActive ? 'rgb(var(--text-primary))' : 'rgb(var(--text-muted))' }}
                   >
                     {link.label}
@@ -126,7 +115,7 @@ export function NavBar() {
               <a
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className="font-sf block border-b py-4 font-display text-[1.65rem] tracking-tightest text-[rgb(var(--text-primary))]"
+                className="font-sf block border-b py-4 font-display text-[1.815rem] tracking-tightest text-[rgb(var(--text-primary))]"
                 style={{ borderColor: 'rgb(var(--hairline) / 0.08)' }}
               >
                 {link.label}

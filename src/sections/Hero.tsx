@@ -6,8 +6,6 @@ export function Hero() {
     <section id="top" className="hero-section relative">
       <HeroCanvas />
       <div className="hero-stage relative mx-auto w-full">
-        <p className="hero-role">{hero.eyebrow}</p>
-
         <h1 className="hero-title" aria-label="Web Developer and ML Engineer">
           <span className="hero-title-line">Web Developer</span>
           <span className="hero-title-line">&amp; ML Engineer</span>
@@ -22,7 +20,7 @@ export function Hero() {
         </div>
 
         <div className="hero-caption">
-          <p>{hero.tagline}</p>
+          <p>{hero.role}</p>
         </div>
         <div className="hero-links">
           <a href="#work">Projects</a>

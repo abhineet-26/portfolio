@@ -12,6 +12,7 @@
 @layer base {
   :root {
     color-scheme: light;
+    --page-gutter: clamp(1.25rem, 3vw, 4rem);
     --surface: 250 250 249;
     --surface-raised: 255 255 255;
     --hairline: 15 23 42;
@@ -86,7 +87,7 @@
   }
 
   .section-shell {
-    @apply relative scroll-mt-24 py-28 sm:py-36;
+    @apply relative;
   }
 
   /* Plain text button — no arrow, no gap filler. */
@@ -211,11 +212,16 @@
 
 
 }
+/* Keep navigation and hero captions aligned to the viewport edges. */
+.site-nav {
+  padding-inline: var(--page-gutter);
+}
+
 /* Editorial hero */
 .hero-section {
   height: 100vh;
   height: 100dvh;
-  padding-top: 5rem;
+  padding-top: 5.5rem;
   isolation: isolate;
   background: #f5efe7;
   color: rgb(var(--text-primary));
@@ -223,23 +229,14 @@
 }
 .hero-stage {
   --hero-shoulder: 36.8%;
-  --hero-type-size: clamp(3.52rem, 13.31vw, 14.52rem);
+  --hero-type-size: min(13.31vw, 27vh, 20rem);
   height: 100%;
   min-height: 0;
-  max-width: 110rem;
   overflow: hidden;
 }
-.hero-role, .hero-caption, .hero-links {
+.hero-caption, .hero-links {
   position: absolute;
   z-index: 4;
-}
-.hero-role {
-  color: rgb(var(--text-primary));
-  top: 4%;
-  left: 4%;
-  font-size: clamp(.8625rem, 1.265vw, 1.15rem);
-  font-weight: 600;
-  letter-spacing: .015em;
 }
 .hero-title {
   position: absolute;
@@ -261,7 +258,8 @@
   font-synthesis: weight;
   font-size: var(--hero-type-size);
   font-weight: 900;
-  letter-spacing: -.075em;
+  letter-spacing: -.065em;
+  word-spacing: .08em;
   line-height: .91;
   text-align: center;
   text-transform: uppercase;
@@ -298,19 +296,19 @@
   -webkit-text-stroke: 1px rgb(255 255 255 / .85);
 }
 .hero-caption {
-  bottom: 3%;
-  left: 4%;
-  max-width: 23rem;
-  font-size: clamp(.9775rem, 1.3225vw, 1.265rem);
-  line-height: 1.4;
-  font-weight: 500;
+  bottom: clamp(1rem, 2.5vh, 2.5rem);
+  left: var(--page-gutter);
+  max-width: min(27rem, 35vw);
+  font-size: clamp(1.2rem, 1.7vw, 1.65rem);
+  line-height: 1.3;
+  font-weight: 600;
 }
 .hero-links {
-  bottom: 3%;
-  right: 4%;
+  bottom: clamp(1rem, 2.5vh, 2.5rem);
+  right: var(--page-gutter);
   display: flex;
   gap: 1.4rem;
-  font-size: 1.035rem;
+  font-size: clamp(1.25rem, 1.7vw, 1.6rem);
   font-weight: 600;
 }
 .hero-links a {
@@ -359,13 +357,12 @@
   50% { transform: translateY(2px); }
 }
 @media (max-width: 640px) {
-  .hero-section { padding-top: 4rem; }
+  .hero-section { padding-top: 4.4rem; }
   .hero-stage { --hero-shoulder: 43.1%; --hero-type-size: 13.31vw; }
   .hero-portrait { left: 54%; height: 90%; }
-  .hero-role { top: 5%; }
-  .hero-caption { bottom: 3%; max-width: 48%; font-size: .828rem; }
-  .hero-links { bottom: 3%; gap: .6rem; font-size: .828rem; }
-  .scroll-dial { width: 4.485rem; height: 4.485rem; bottom: .75rem; }
+  .hero-caption { bottom: 2%; max-width: 45%; font-size: 1rem; }
+  .hero-links { bottom: 2%; gap: .6rem; font-size: 1rem; }
+  .scroll-dial { width: 4.485rem; height: 4.485rem; bottom: 5.5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .scroll-dial-ring, .scroll-dial-center svg { animation: none; }
@@ -465,7 +462,50 @@
 }
 
 @media (max-height: 500px) {
-  .hero-stage { --hero-type-size: min(13.31vw, 23vh); }
-  .hero-role { top: 2%; }
+  .hero-stage { --hero-type-size: min(13.31vw, 25.3vh); }
   .scroll-dial { width: 3.5rem; height: 3.5rem; bottom: .5rem; }
+}
+
+
+/* Each section fills at least one viewport, with room for longer content. */
+.section-shell, .contact-section {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: calc(5.5rem + clamp(2rem, 4vw, 5rem)) clamp(3rem, 5vw, 6rem);
+}
+.section-shell {
+  border-top: 1px solid rgb(var(--hairline) / .12);
+}
+.section-heading {
+  margin-bottom: clamp(2.5rem, 5vw, 5rem);
+}
+.section-heading h2, .contact-section h2 {
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  line-height: 1.05;
+  font-weight: 750;
+  letter-spacing: -.055em;
+}
+.section-shell h3 {
+  font-size: clamp(1.4rem, 2vw, 2rem);
+  line-height: 1.2;
+}
+.section-shell p, .section-shell .inline-list, .experience-row ul, .section-shell dt,
+.contact-section p, .contact-list a {
+  font-size: clamp(1.1rem, 1.35vw, 1.35rem);
+}
+.section-shell .about-intro {
+  font-size: clamp(1.4rem, 2vw, 2rem);
+}
+.editorial-cell, .experience-row {
+  padding-block: clamp(1.4rem, 2.5vw, 2.5rem);
+}
+.project-details { padding-top: 1.5rem; }
+.contact-bottom { margin-top: clamp(2.5rem, 5vw, 5rem); }
+@media (max-width: 640px) {
+  .section-shell, .contact-section {
+    padding-block: calc(4.4rem + 2rem) 3rem;
+  }
 }

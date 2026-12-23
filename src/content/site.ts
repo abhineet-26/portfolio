@@ -75,8 +75,7 @@ export const nav: NavLink[] = [
 ]
 
 export const hero = {
-  eyebrow: 'Software Engineer & Researcher',
-  tagline: 'Demystifying AI by wrapping it in deterministic code.',
+  role: 'Software Engineer & Researcher',
 } as const
 
 export const about = {

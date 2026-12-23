@@ -9,7 +9,7 @@ export function About() {
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="space-y-5 lg:col-span-7">
             {about.paragraphs.map((paragraph, index) => (
-              <p key={paragraph} className={`leading-relaxed ${index === 0 ? 'text-xl sm:text-2xl' : 'text-base text-muted sm:text-lg'}`}>
+              <p key={paragraph} className={`leading-relaxed ${index === 0 ? 'about-intro' : 'text-base text-muted sm:text-lg'}`}>
                 {paragraph}
               </p>
             ))}
