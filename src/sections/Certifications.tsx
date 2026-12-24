@@ -26,6 +26,10 @@ export function Certifications() {
                     <a className="project-badge-link" href={cert.verificationUrl} target="_blank" rel="noopener noreferrer">
                       <Badge label="Verify certificate" />
                     </a>
+                  ) : cert.image ? (
+                    <a className="project-badge-link" href={`${import.meta.env.BASE_URL}${cert.image}`} target="_blank" rel="noopener noreferrer">
+                      <Badge label="View certificate" />
+                    </a>
                   ) : (
                     <span className="certificate-pending" aria-disabled="true" title="Verification link coming soon">
                       <Badge label="Verify certificate" soon />

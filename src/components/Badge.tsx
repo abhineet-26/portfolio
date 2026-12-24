@@ -23,6 +23,7 @@ const badges: Record<string, { mark: string; color: string }> = {
   GitHub: { mark: 'GH', color: '#30343b' },
   'Live demo': { mark: '▶', color: '#176b60' },
   'Verify certificate': { mark: '✓', color: '#315fba' },
+  'View certificate': { mark: '▤', color: '#315fba' },
   Postman: { mark: 'P', color: '#a84420' },
   'Figma (UI/UX)': { mark: 'F', color: '#70439a' },
   Phone: { mark: '☎', color: '#176b60' },

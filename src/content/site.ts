@@ -15,6 +15,9 @@ export interface ExperienceEntry {
   period: string
   location: string
   logo: string
+  projectName: string
+  projectImage: string
+  demo: string | null
   bullets: string[]
   repository: string | null
 }
@@ -109,6 +112,9 @@ export const experience = {
       period: 'June 2026 – August 2026',
       location: 'Remote, India',
       logo: 'logos/springboard.avif',
+      projectName: 'FleetFlow — Fleet Management & Logistics Tracking Platform',
+      projectImage: 'projects/fleetflow.webp',
+      demo: 'https://fleetflow-mauve.vercel.app/login',
       repository: 'https://github.com/springboardmentor553-maker/Fleet-Management-Logistics-Tracking-Platform/tree/abhineet',
       bullets: [
         'Built backend services and REST APIs for a Fleet Management & Logistics Tracking Platform, processing vehicle telemetry and route assignments.',
@@ -132,7 +138,7 @@ export const work = {
       stack: ['Python', 'Ollama', 'Llama 3.1', 'Phi-3', 'FastAPI', 'WebSockets', 'ChromaDB', 'SQLite', 'Selenium', 'Twilio', 'Tailscale'],
       impact: 'Designed for 8–16 GB RAM systems without a dedicated GPU. Software costs are $0, excluding per-minute telephony.',
       metric: { value: '7', label: 'specialist agents' },
-      image: null,
+      image: 'projects/edith.webp',
       imageAlt: 'EDITH project preview',
       links: { demo: null, repository: null },
     },
@@ -146,7 +152,7 @@ export const work = {
       stack: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS v4', 'FastAPI', 'Uvicorn', 'Pydantic', 'Three.js', 'MediaPipe', 'Docker', 'Cloud Run'],
       impact: 'Indexed a 10,000-term ISLRTC and ASL taxonomy across six domains. Contract tests and a multi-stage Docker image support repeatable Cloud Run deployments.',
       metric: { value: '10,000', label: 'indexed terms' },
-      image: null,
+      image: 'projects/signsense.webp',
       imageAlt: 'SignSense project preview',
       links: { demo: null, repository: 'https://github.com/abhineet-26/SignSense' },
     },
@@ -160,7 +166,7 @@ export const work = {
       stack: ['C++', 'Crow', 'WebSockets', 'React 19', 'TypeScript', 'Three.js', 'Express', 'Google Gemini API'],
       impact: 'The simulation defaults to 64 drones and includes resilience testing and a mission-planning interface. Benchmark work targets scaling from 25 to 1,000 simulated drones.',
       metric: { value: '64', label: 'default simulated drones' },
-      image: null,
+      image: 'projects/hive.webp',
       imageAlt: 'HIVE project preview',
       links: { demo: null, repository: 'https://github.com/abhineet-26/Hive' },
     },
@@ -178,10 +184,10 @@ export const leadership = {
 export const certifications = {
   heading: 'Certifications & Recognition',
   items: [
-    { title: 'Google Cloud Legend (Tier achiever, rank 36 / 4,930+)', issuer: 'Google Cloud', image: null, verificationUrl: null },
-    { title: 'Google Solution Challenge', issuer: 'Google Developers', image: null, verificationUrl: null },
-    { title: 'Gen AI Academy Course Completion', issuer: 'Generative AI Academy', image: null, verificationUrl: null },
-    { title: 'Software Programmer — Python', issuer: 'Nasscom FutureSkills Prime', image: null, verificationUrl: null },
+    { title: 'PromptWars Virtual — Challenge 3 (Top 50)', issuer: 'Google for Developers · H2S', image: 'certificates/promptwars-virtual.png', verificationUrl: null },
+    { title: 'CodeClash: The August Arena — Foundations Round (Rank 36)', issuer: 'Let’s Code Community · Unstop', image: 'certificates/codeclash-august-arena.png', verificationUrl: 'https://unstop.com/certificate-preview/adefd9fb-f9dc-4110-acae-3b785d4e4a1f' },
+    { title: 'Young Turks 2025 — 95.47 Percentile', issuer: 'Naukri Campus', image: 'certificates/naukri-young-turks.png', verificationUrl: null },
+    { title: 'Internship 7.0 (B1) — Intelligent Fleet Management and Logistics Operations Optimization Platform', issuer: 'Infosys Springboard', image: 'certificates/infosys-springboard-internship.png', verificationUrl: null },
   ] satisfies Certification[],
 } as const
 
