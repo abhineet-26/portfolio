@@ -1,3 +1,5 @@
+import { HeadingParticles } from './HeadingParticles'
+
 interface SectionHeadingProps {
   title: React.ReactNode
   id?: string
@@ -6,7 +8,10 @@ interface SectionHeadingProps {
 export function SectionHeading({ title, id }: SectionHeadingProps) {
   return (
     <div className="section-heading">
-      <h2 id={id}>{title}</h2>
+      <h2 id={id}>
+        <span className="heading-text">{title}</span>
+        <HeadingParticles />
+      </h2>
       <span aria-hidden="true" />
     </div>
   )

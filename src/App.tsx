@@ -10,8 +10,10 @@ import { Work } from './sections/Work'
 import { Leadership } from './sections/Leadership'
 import { Certifications } from './sections/Certifications'
 import { Contact } from './sections/Contact'
+import { useSectionAnimations } from './hooks/useSectionAnimations'
 
 export default function App() {
+  useSectionAnimations()
   return (
     <>
       <BackdropCanvas />

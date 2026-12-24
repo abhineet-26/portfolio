@@ -1,5 +1,6 @@
 import { hero, meta } from '../content/site'
 import { HeroCanvas } from '../components/HeroCanvas'
+import { HeadingParticles } from '../components/HeadingParticles'
 
 export function Hero() {
   return (
@@ -7,8 +8,14 @@ export function Hero() {
       <HeroCanvas />
       <div className="hero-stage relative mx-auto w-full">
         <h1 className="hero-title" aria-label="Web Developer and ML Engineer">
-          <span className="hero-title-line">Web Developer</span>
-          <span className="hero-title-line">&amp; ML Engineer</span>
+          <span className="hero-title-line">
+            <span className="hero-line-text">Web Developer</span>
+            <HeadingParticles />
+          </span>
+          <span className="hero-title-line">
+            <span className="hero-line-text">&amp; ML Engineer</span>
+            <HeadingParticles />
+          </span>
         </h1>
 
         <div className="hero-portrait" aria-hidden="true">
@@ -16,7 +23,7 @@ export function Hero() {
         </div>
 
         <div className="hero-outline" aria-hidden="true">
-          <span className="hero-title-line">&amp; ML Engineer</span>
+          <span className="hero-title-line"><span className="hero-line-text">&amp; ML Engineer</span></span>
         </div>
 
         <div className="hero-caption">
