@@ -7,13 +7,13 @@ export function Hero() {
     <section id="top" className="hero-section relative">
       <HeroCanvas />
       <div className="hero-stage relative mx-auto w-full">
-        <h1 className="hero-title" aria-label="Web Developer and ML Engineer">
+        <h1 className="hero-title" aria-label={hero.title}>
           <span className="hero-title-line">
-            <span className="hero-line-text">Web Developer</span>
+            <span className="hero-line-text">{hero.firstLine}</span>
             <HeadingParticles />
           </span>
           <span className="hero-title-line">
-            <span className="hero-line-text">&amp; ML Engineer</span>
+            <span className="hero-line-text">{hero.secondLine}</span>
             <HeadingParticles />
           </span>
         </h1>
@@ -23,7 +23,7 @@ export function Hero() {
         </div>
 
         <div className="hero-outline" aria-hidden="true">
-          <span className="hero-title-line"><span className="hero-line-text">&amp; ML Engineer</span></span>
+          <span className="hero-title-line"><span className="hero-line-text">{hero.secondLine}</span></span>
         </div>
 
         <div className="hero-caption">

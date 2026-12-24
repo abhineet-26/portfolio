@@ -13,15 +13,19 @@ export function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="project-feature" aria-labelledby={`${project.id}-title`}>
       <div className="project-image">
-        <img
-          src={`${import.meta.env.BASE_URL}${project.image}`}
-          alt={project.imageAlt}
-          loading="lazy"
-        />
+        {project.image ? (
+          <img src={`${import.meta.env.BASE_URL}${project.image}`} alt={project.imageAlt} loading="lazy" />
+        ) : (
+          <div className="project-placeholder" aria-label={project.imageAlt}>
+            <span>Project preview</span>
+            <strong>{project.name}</strong>
+            <small>Image coming soon</small>
+          </div>
+        )}
       </div>
       <div className="project-details">
         <h3 id={`${project.id}-title`} className="text-2xl font-bold tracking-tight">{project.name}</h3>
-        <p className="mt-1 text-sm text-muted">{project.tagline}</p>
+        <p className="mt-1 text-sm text-muted">{project.tagline} · {project.status}</p>
         <p className="project-summary">{project.summary}</p>
         <details className="project-disclosure">
           <summary>

@@ -25,6 +25,7 @@ const badges: Record<string, { mark: string; color: string }> = {
   'Verify certificate': { mark: '✓', color: '#315fba' },
   Postman: { mark: 'P', color: '#a84420' },
   'Figma (UI/UX)': { mark: 'F', color: '#70439a' },
+  Phone: { mark: '☎', color: '#176b60' },
   Email: { mark: '✉', color: '#a84335' },
   LinkedIn: { mark: 'in', color: '#176399' },
   Medium: { mark: 'M', color: '#30343b' },

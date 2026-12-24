@@ -11,6 +11,7 @@ export function useSectionAnimations() {
       '.skills-grid > li',
       '.leadership-row',
       '.certificate-item',
+      '.experience-entry',
       '.about-copy',
       '.about-layout > img',
       '.contact-content > div',

@@ -13,6 +13,7 @@ export function Leadership() {
                 <p className="text-sm text-muted">{entry.period}</p>
                 <h3 className="mt-2 text-xl font-bold tracking-tight">{entry.role}</h3>
                 <p className="mt-1 text-muted">{entry.organization}</p>
+                <p className="mt-1 text-muted">{entry.location}</p>
               </div>
               <img
                 src={`${import.meta.env.BASE_URL}${entry.logo}`}
