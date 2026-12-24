@@ -357,6 +357,14 @@
   0%, 100% { transform: translateY(-2px); }
   50% { transform: translateY(2px); }
 }
+@media (max-width: 1024px) {
+  .hero-caption, .hero-links {
+    color: #fff;
+    -webkit-text-stroke: 1.5px #40332d;
+    paint-order: stroke fill;
+    text-shadow: 0 1px 2px rgb(35 24 19 / .55);
+  }
+}
 @media (max-width: 640px) {
   .hero-section { padding-top: 4.4rem; }
   .hero-stage { --hero-shoulder: 43.1%; --hero-type-size: 10.7vw; }
